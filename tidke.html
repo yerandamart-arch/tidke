@@ -1,0 +1,2641 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>शालेय परिपाठ - Professional Edition</title>
+    <meta name="description" content="शालेय परिपाठ - दैनंदिन शैक्षणिक सादरीकरणासाठी व्यावसायिक साधन">
+    <meta name="author" content="RTM School Paranda">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    
+    <!-- PWA Support -->
+    <meta name="theme-color" content="#0ea5e9">
+    <link rel="manifest" href="/manifest.json">
+
+    
+    
+    <style>
+        
+        /* ============================================
+           CSS Variables & Theme Configuration
+        ============================================ */
+        :root {
+            /* Professional Color Palette */
+            --primary-50: #f0f9ff;
+            --primary-100: #e0f2fe;
+            --primary-200: #bae6fd;
+            --primary-300: #7dd3fc;
+            --primary-400: #38bdf8;
+            --primary-500: #0ea5e9;
+            --primary-600: #0284c7;
+            --primary-700: #0369a1;
+            --primary-800: #075985;
+            --primary-900: #0c4a6e;
+            
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            
+            /* Semantic Colors */
+            --bg-primary: var(--gray-50);
+            --bg-secondary: #ffffff;
+            --bg-tertiary: var(--gray-100);
+            --text-primary: var(--gray-900);
+            --text-secondary: var(--gray-600);
+            --text-tertiary: var(--gray-500);
+            --border-color: var(--gray-200);
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+            
+            /* Success, Warning, Error */
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            
+            /* Animation Timing */
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Typography Scale */
+            --font-xs: 0.75rem;
+            --font-sm: 0.875rem;
+            --font-base: 1rem;
+            --font-lg: 1.125rem;
+            --font-xl: 1.25rem;
+            --font-2xl: 1.5rem;
+            --font-3xl: 1.875rem;
+            --font-4xl: 2.25rem;
+            
+            /* Spacing Scale */
+            --space-1: 0.25rem;
+            --space-2: 0.5rem;
+            --space-3: 0.75rem;
+            --space-4: 1rem;
+            --space-5: 1.25rem;
+            --space-6: 1.5rem;
+            --space-8: 2rem;
+            --space-10: 2.5rem;
+            --space-12: 3rem;
+            --space-16: 4rem;
+            
+            /* Border Radius */
+            --radius-sm: 0.25rem;
+            --radius-md: 0.375rem;
+            --radius-lg: 0.5rem;
+            --radius-xl: 0.75rem;
+            --radius-2xl: 1rem;
+            --radius-full: 9999px;
+        }
+
+        /* Dark Theme */
+        [data-theme="dark"] {
+            --bg-primary: #0f1419;
+            --bg-secondary: #1a1f2e;
+            --bg-tertiary: #243447;
+            --text-primary: #f7f9fb;
+            --text-secondary: #cbd5e1;
+            --text-tertiary: #94a3b8;
+            --border-color: #334155;
+            --gray-50: #1e293b;
+            --gray-100: #334155;
+            --gray-200: #475569;
+            --gray-300: #64748b;
+            --gray-400: #94a3b8;
+            --gray-500: #cbd5e1;
+            --gray-600: #e2e8f0;
+            --gray-700: #f1f5f9;
+            --gray-800: #f8fafc;
+            --gray-900: #ffffff;
+        }
+
+        /* ============================================
+           Global Styles & Reset
+        ============================================ */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-text-size-adjust: 100%;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            min-height: 100vh;
+            position: relative;
+            transition: background-color var(--transition-base), color var(--transition-base);
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            line-height: 1.2;
+            font-weight: 600;
+            margin-bottom: var(--space-2);
+        }
+
+        h1 { font-size: var(--font-4xl); }
+        h2 { font-size: var(--font-3xl); }
+        h3 { font-size: var(--font-2xl); }
+        h4 { font-size: var(--font-xl); }
+        h5 { font-size: var(--font-lg); }
+        h6 { font-size: var(--font-base); }
+
+        /* Focus Styles */
+        :focus {
+            outline: 2px solid var(--primary-500);
+            outline-offset: 2px;
+        }
+
+        :focus:not(:focus-visible) {
+            outline: none;
+        }
+
+        /* Selection */
+        ::selection {
+            background-color: var(--primary-200);
+            color: var(--primary-900);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-tertiary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-400);
+            border-radius: var(--radius-full);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gray-500);
+        }
+
+        /* ============================================
+           Layout Components
+        ============================================ */
+        .app-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: var(--space-4);
+            padding-bottom: 120px;
+        }
+
+        .app-header {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-8);
+            margin-bottom: var(--space-8);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-400), var(--primary-600));
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-title {
+            font-size: var(--font-4xl);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--space-2);
+        }
+
+        .header-subtitle {
+            color: var(--text-secondary);
+            font-size: var(--font-lg);
+        }
+
+        .header-meta {
+            display: flex;
+            gap: var(--space-4);
+            margin-top: var(--space-4);
+            font-size: var(--font-sm);
+            color: var(--text-tertiary);
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: var(--space-2);
+            margin-bottom: var(--space-6);
+            overflow-x: auto;
+            padding: var(--space-2);
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            scrollbar-width: thin;
+        }
+
+        .nav-tab {
+            flex-shrink: 0;
+            padding: var(--space-3) var(--space-5);
+            background: transparent;
+            border: 2px solid transparent;
+            border-radius: var(--radius-lg);
+            color: var(--text-secondary);
+            font-size: var(--font-sm);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .nav-tab:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-tab-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--error);
+            color: white;
+            font-size: var(--font-xs);
+            padding: 2px 6px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+        }
+
+        /* Status Bar */
+        .status-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-secondary);
+            padding: var(--space-4) var(--space-6);
+            border-radius: var(--radius-xl);
+            margin-bottom: var(--space-6);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .status-count {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .status-count-badge {
+            background: var(--primary-100);
+            color: var(--primary-700);
+            padding: var(--space-1) var(--space-3);
+            border-radius: var(--radius-full);
+            font-size: var(--font-lg);
+            font-weight: 700;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: var(--space-5);
+            margin-bottom: var(--space-8);
+        }
+
+        /* Card Styles */
+        .content-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: var(--space-5);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-400), var(--primary-600));
+            transform: translateY(-100%);
+            transition: transform var(--transition-base);
+        }
+
+        .content-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .content-card:hover::before {
+            transform: translateY(0);
+        }
+
+        .content-card.selected {
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+            color: white;
+            border-color: transparent;
+            transform: scale(1.02);
+        }
+
+        .content-card.selected .card-text {
+            color: white;
+        }
+
+        .card-checkbox {
+            position: absolute;
+            top: var(--space-3);
+            right: var(--space-3);
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+        }
+
+        .content-card.selected .card-checkbox {
+            background: white;
+            border-color: white;
+        }
+
+        .content-card.selected .card-checkbox::after {
+            content: '✓';
+            color: var(--primary-600);
+            font-weight: bold;
+        }
+
+        .card-text {
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: var(--font-base);
+            padding-right: var(--space-8);
+        }
+
+        /* Input Styles */
+        .input-group {
+            margin-bottom: var(--space-4);
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: var(--space-2);
+            font-size: var(--font-sm);
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .input-field {
+            width: 100%;
+            padding: var(--space-3) var(--space-4);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            font-size: var(--font-base);
+            color: var(--text-primary);
+            transition: all var(--transition-fast);
+        }
+
+        .input-field:focus {
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px var(--primary-100);
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            padding: var(--space-3) var(--space-5);
+            border: none;
+            border-radius: var(--radius-lg);
+            font-size: var(--font-base);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-200);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #059669);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning), #d97706);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--error), #dc2626);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border-radius: var(--radius-full);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Fixed Action Buttons */
+        .fab-container {
+            position: fixed;
+            bottom: var(--space-6);
+            right: var(--space-6);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+            z-index: 1000;
+        }
+
+        .fab {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-xl);
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .fab-primary {
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+            color: white;
+        }
+
+        .fab:hover {
+            transform: scale(1.1);
+        }
+
+        /* Bottom Action Bar */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: var(--space-4);
+            display: flex;
+            justify-content: center;
+            gap: var(--space-3);
+            z-index: 999;
+            box-shadow: 0 -4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        /* Preview Section */
+        .preview-container {
+            display: none;
+            padding: var(--space-4);
+            min-height: 100vh;
+            background: var(--bg-primary);
+        }
+
+        .preview-container.active {
+            display: block;
+        }
+
+        .preview-header {
+            background: var(--bg-secondary);
+            padding: var(--space-6);
+            border-radius: var(--radius-xl);
+            margin-bottom: var(--space-6);
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: var(--space-5);
+            margin-bottom: var(--space-8);
+        }
+
+        .preview-item {
+            background: var(--bg-secondary);
+            padding: var(--space-5);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            border-left: 4px solid var(--primary-500);
+            transition: all var(--transition-base);
+        }
+
+        .preview-item:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .preview-category {
+            font-size: var(--font-sm);
+            font-weight: 600;
+            color: var(--primary-600);
+            margin-bottom: var(--space-2);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .preview-content {
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: var(--font-base);
+        }
+
+        .preview-presenter {
+            margin-top: var(--space-3);
+            padding-top: var(--space-3);
+            border-top: 1px solid var(--border-color);
+            font-size: var(--font-sm);
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* Presentation Mode */
+        .presentation-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-primary);
+            z-index: 2000;
+        }
+
+        .presentation-overlay.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .presentation-slide {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: var(--space-10);
+            text-align: center;
+            position: relative;
+        }
+
+        .slide-category {
+            font-size: var(--font-xl);
+            color: var(--primary-500);
+            font-weight: 600;
+            margin-bottom: var(--space-4);
+        }
+
+        .slide-content {
+            font-size: var(--font-2xl);
+            line-height: 1.8;
+            color: var(--text-primary);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .slide-presenter {
+            position: absolute;
+            bottom: var(--space-10);
+            font-size: var(--font-lg);
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .presentation-controls {
+            position: absolute;
+            bottom: var(--space-6);
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            background: var(--bg-secondary);
+            padding: var(--space-3) var(--space-6);
+            border-radius: var(--radius-full);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .presentation-progress {
+            font-size: var(--font-sm);
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .presentation-exit {
+            position: absolute;
+            top: var(--space-4);
+            right: var(--space-4);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: var(--space-4);
+            right: var(--space-4);
+            z-index: 1001;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--gray-200);
+            border-top-color: var(--primary-500);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Toast Notifications */
+        .toast {
+            position: fixed;
+            bottom: var(--space-8);
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            padding: var(--space-3) var(--space-5);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            z-index: 3000;
+            display: none;
+            animation: slideUp 0.3s ease;
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateX(-50%) translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .no-print {
+                display: none !important;
+            }
+            
+            .preview-container {
+                display: block !important;
+            }
+            
+            .preview-item {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #000;
+                margin-bottom: 1rem;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .app-container {
+                padding: var(--space-3);
+            }
+            
+            .app-header {
+                padding: var(--space-5);
+            }
+            
+            .header-title {
+                font-size: var(--font-3xl);
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+            }
+            
+            .bottom-bar {
+                flex-wrap: wrap;
+            }
+            
+            .fab-container {
+                bottom: 80px;
+                right: var(--space-4);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-title {
+                font-size: var(--font-2xl);
+            }
+            
+            .preview-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .slide-content {
+                font-size: var(--font-xl);
+            }
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* Custom Scrollbar for Firefox */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: var(--gray-400) var(--bg-tertiary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Application Container -->
+    <div id="app" class="app-wrapper">
+        <!-- Theme Toggle -->
+        <button class="theme-toggle btn btn-icon" onclick="ParipathApp.toggleTheme()" aria-label="Toggle theme">
+            <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </button>
+
+        <!-- Main Content Section -->
+        <main id="main-content" class="app-container">
+            <!-- Application Header -->
+            <header class="app-header">
+                <div class="header-content">
+                    <h1 class="header-title">शालेय परिपाठ</h1>
+                    <p class="header-subtitle">RTM School Paranda - दैनंदिन शैक्षणिक सादरीकरण</p>
+                    <div class="header-meta">
+                        <span>📅 <span id="current-date"></span></span>
+                        <span>⏰ <span id="current-time"></span></span>
+                        <span>📚 आवृत्ती 2.0</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Status Bar -->
+            <div class="status-bar">
+                <div class="status-count">
+                    <span>निवडलेले घटक:</span>
+                    <span class="status-count-badge" id="selection-count">0</span>
+                </div>
+                <div class="status-actions">
+                    <button class="btn btn-secondary" onclick="ParipathApp.clearAll()">
+                        सर्व काढा
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="nav-tabs" id="section-tabs" role="tablist">
+                <!-- Tabs will be dynamically generated -->
+            </nav>
+
+            <!-- Content Area -->
+            <div id="content-area">
+                <!-- Section content will be dynamically loaded -->
+            </div>
+
+            <!-- Bottom Action Bar -->
+            <div class="bottom-bar no-print">
+                <button id="auto-paripath-btn" class="btn btn-success" onclick="ParipathApp.createAutoParipath()">
+                    🎯 आजचा परिपाठ तयार करा
+                </button>
+                <button id="preview-btn" class="btn btn-primary" onclick="ParipathApp.showPreview()" style="display: none;">
+                    👁️ पूर्वावलोकन
+                </button>
+                <button class="btn btn-secondary" onclick="ParipathApp.showSaved()">
+                    💾 जतन केलेले
+                </button>
+            </div>
+        </main>
+
+        <!-- Preview Section -->
+        <div id="preview-section" class="preview-container">
+            <div class="preview-header">
+                <h2>परिपाठ पूर्वावलोकन</h2>
+                <p id="preview-date"></p>
+            </div>
+            
+            <div id="preview-grid" class="preview-grid">
+                <!-- Preview items will be dynamically generated -->
+            </div>
+
+            <div class="bottom-bar no-print">
+                <button class="btn btn-success" onclick="ParipathApp.startPresentation()">
+                    ▶️ सादरीकरण सुरू करा
+                </button>
+                <button class="btn btn-primary" onclick="ParipathApp.saveToStorage()">
+                    💾 जतन करा
+                </button>
+                <button class="btn btn-warning" onclick="ParipathApp.shareContent()">
+                    📤 शेअर करा
+                </button>
+                <button class="btn btn-secondary" onclick="window.print()">
+                    🖨️ प्रिंट
+                </button>
+                <button class="btn btn-secondary" onclick="ParipathApp.hidePreview()">
+                    ↩️ मागे
+                </button>
+            </div>
+        </div>
+
+        <!-- Presentation Mode -->
+        <div id="presentation-mode" class="presentation-overlay">
+            <button class="presentation-exit btn btn-danger" onclick="ParipathApp.exitPresentation()">
+                ✕ बंद करा
+            </button>
+            
+            <div class="presentation-slide">
+                <div class="slide-category" id="slide-category"></div>
+                <div class="slide-content" id="slide-content"></div>
+                <div class="slide-presenter" id="slide-presenter"></div>
+            </div>
+
+            <div class="presentation-controls">
+                <button class="btn btn-icon" onclick="ParipathApp.previousSlide()" id="prev-slide">
+                    ←
+                </button>
+                <span class="presentation-progress" id="slide-progress">1 / 1</span>
+                <button class="btn btn-icon" onclick="ParipathApp.nextSlide()" id="next-slide">
+                    →
+                </button>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script>
+        /**
+         * Professional Paripath Application
+         * Version 2.0 - Enhanced Architecture
+         */
+        const ParipathApp = (function() {
+            'use strict';
+
+            // Application State
+            const state = {
+                selectedItems: new Map(),
+                currentSection: 'suvichar',
+                sectionPresenters: {},
+                presentationSlides: [],
+                currentSlideIndex: 0,
+                isPreviewMode: false,
+                isPresentationMode: false
+            };
+
+            // Configuration
+            const config = {
+                storageKey: 'paripath_state_v2',
+                savedListKey: 'paripath_saved_v2',
+                maxSavedItems: 50,
+                autoSaveInterval: 30000, // 30 seconds
+                theme: localStorage.getItem('app_theme') || 'light'
+            };
+
+            // Data Store
+            const sectionsData = {
+                'suvichar': {
+                    title: 'सुविचार',
+                    subtitle: 'प्रेरणादायक विचार',
+                    icon: '💭',
+                    items: [
+                        "ज्ञान हेच खरं धन आहे; जे आयुष्यभर सोबत राहतं आणि आपल्याला अंधारातून प्रकाशाकडे नेतं.",
+                        "सत्याचा मार्ग जरी काटेरी आणि कठीण असला, तरी त्याच्या शेवटी मिळणारं फळ सदैव गोड आणि समाधानदायी असतं.",
+                        "परिश्रमाच्या घामाशिवाय यश मिळत नाही; कष्टांमधूनच स्वप्न पूर्ण होतात.",
+                        "जे काही कराल, ते मनापासून आणि प्रामाणिकपणे करा; कारण मनापासून केलेलं काम कधीही वाया जात नाही.",
+                        "संयम हा सर्वात मोठा गुण आहे; तो मनाला स्थिर करतो आणि संकटातही धैर्य देतो.",
+                        "शिक्षण हे केवळ पुस्तकी ज्ञान नसून, ते आपलं आयुष्य सुंदर करण्याचं खऱ्या अर्थानं अलंकार आहे.",
+                        "प्रामाणिकपणा हीच खरी संपत्ती आहे; ती एकदा मिळाली की आयुष्यभर साथ देते.",
+                        "अपयश हे कधीच शेवट नसतं; ते फक्त यशाकडे जाणाऱ्या प्रवासाची पहिली पायरी असतं.",
+                        "सकारात्मक विचार माणसाला नव्या उंचीवर नेतात; ते आयुष्याला खऱ्या अर्थानं सुंदर बनवतात.",
+                        "शहाणपण अनुभवातून येतं; आणि अनुभव जितका कठीण, तितकी शिकवण अमूल्य असते.",
+                        "आई-वडिलांचे आशीर्वाद हे जीवनातील सर्वात मोठे भांडवल आहे; ते कधीही संपत नाही आणि संकटात आधार देते.",
+                        "दुसऱ्यांच्या चुका शोधण्यापेक्षा स्वतःला सुधारणे अधिक महत्त्वाचे आहे; कारण बदल स्वतःपासूनच सुरू होतो.",
+                        "शब्दांची किंमत ओळखा; एकदा बोललेले शब्द परत येत नाहीत आणि त्यांचे परिणाम दीर्घकाळ टिकतात.",
+                        "निसर्गाशी नाते जोडा; झाडे, पक्षी, नद्या यांच्याशी मैत्री केल्याने मन प्रसन्न राहते.",
+                        "आजचे छोटे प्रयत्न उद्याचे मोठे यश घडवतात; म्हणून कोणतेही काम छोटे समजू नका.",
+                        "क्षमा करण्याची शक्ती ठेवा; ती मनाचे ओझे हलके करते आणि नवीन सुरुवात करण्याची संधी देते.",
+                        "स्वप्न पाहणे चांगले आहे, पण त्यासाठी मेहनत करणे अधिक महत्त्वाचे आहे; स्वप्न आणि कर्म यांचा मेळ यश आणतो.",
+                        "आभार मानण्याची सवय लावा; जीवनात मिळालेल्या छोट्या छोट्या गोष्टींसाठी कृतज्ञ राहा.",
+                        "वाचनाची सवय जीवन समृद्ध करते; पुस्तके हे ज्ञानाचे खजिने आहेत जे कधीही संपत नाहीत.",
+                        "मदत मागण्यात लाज बाळगू नका; प्रत्येकाला कधीतरी मदतीची गरज असते आणि ती मागणे कमीपणा नाही.",
+                        "स्पर्धा स्वतःशीच करा; दुसऱ्यांशी तुलना करून वेळ वाया घालवू नका.",
+                        "प्रत्येक माणसात काहीतरी चांगले असते; ते शोधण्याचा प्रयत्न करा आणि त्याची प्रशंसा करा.",
+                        "आरोग्य हेच खरे धन आहे; पैसा कमावताना शरीराची काळजी घेणे विसरू नका.",
+                        "मनातील भीती जिंकणे हेच खरे शौर्य आहे; धैर्याने प्रत्येक आव्हानाचा सामना करा.",
+                        "वेळेचे नियोजन करा; व्यवस्थित नियोजनाने काम सोपे होते आणि ताण कमी होतो.",
+                        "स्वच्छता ही केवळ शरीराची नाही तर मनाची आणि विचारांचीही असावी.",
+                        "हसण्याची कला जपा; हसू हे मनाचे औषध आहे जे कोणतीही समस्या हलकी करते.",
+                        "परंपरा आणि आधुनिकता यांचा समतोल साधा; मुळांना विसरू नका पण काळानुसार बदलही स्वीकारा.",
+                        "सर्वांच्या मतांचा आदर करा; विचारांची विविधता समाजाला समृद्ध करते.",
+                        "पर्यावरणाची काळजी घेणे हा आपला धर्म आहे; निसर्गाचे रक्षण करणे म्हणजे भविष्याचे रक्षण करणे.",
+                        "मनातील द्वेष विसरा; क्षमा आणि प्रेम यांनीच जीवन सुंदर बनते.",
+                        "चुकीची कबुली देण्याचे धैर्य ठेवा; चुका स्वीकारणे हे मोठेपणाचे लक्षण आहे.",
+                        "सकाळी लवकर उठण्याची सवय लावा; सूर्योदयाबरोबर दिवसाची सुरुवात करणे शुभ असते.",
+                        "कृतज्ञतेची भावना मनात ठेवा; मिळालेल्या प्रत्येक गोष्टीसाठी आभारी राहा.",
+                        "स्वतःच्या कामावर प्रेम करा; जे काम आवडीने केले जाते ते नेहमी उत्तम होते.",
+                        "निराशेत आशेचा किरण शोधा; अंधारात प्रकाशाची वाट पाहणे हेच जीवन आहे.",
+                        "सत्संगतीची निवड काळजीपूर्वक करा; चांगली संगत जीवनाला दिशा देते.",
+                        "अहंकार टाळा; नम्रता ही खऱ्या मोठेपणाची ओळख आहे.",
+                        "प्रत्येक दिवस नव्याने जगा; काल गेले आणि उद्या अनिश्चित, फक्त आज आपल्या हातात आहे.",
+                        "शांततेचा मार्ग निवडा; संघर्षापेक्षा संवाद नेहमी श्रेयस्कर असतो.",
+                        "स्वतःच्या मर्यादा ओळखा; पण त्या ओलांडण्याचा प्रयत्नही करा.",
+                        "जीवनातील साध्या गोष्टींमध्ये आनंद शोधा; खरा आनंद महागड्या वस्तूंमध्ये नसतो.",
+                        "धीर धरा; प्रत्येक गोष्टीला योग्य वेळ असते आणि घाईने काही मिळत नाही.",
+                        "स्वावलंबी बना; स्वतःच्या पायावर उभे राहणे हेच खरे स्वातंत्र्य आहे.",
+                        "इतरांना प्रेरणा द्या; तुमचे चांगले विचार आणि कृती इतरांना मार्गदर्शन करतील.",
+                        "नवीन गोष्टी शिकण्याची तयारी ठेवा; शिकणे थांबले की प्रगतीही थांबते.",
+                        "मैत्रीचे नाते जपा; खरे मित्र जीवनाचे खरे संपत्ती आहेत.",
+                        "कर्तव्याला प्राधान्य द्या; हक्कांपेक्षा कर्तव्ये पार पाडणे अधिक महत्त्वाचे आहे.",
+                        "निर्णय घेताना विवेक वापरा; भावनेच्या भरात घेतलेले निर्णय चुकीचे ठरतात.",
+                        "आशावादी राहा; सकारात्मक दृष्टीकोन अडचणींवर मात करण्यास मदत करतो.",
+                        "सौंदर्य मनात शोधा; बाह्य सौंदर्यापेक्षा अंतर्मनाचे सौंदर्य अधिक महत्त्वाचे आहे.",
+                        "न्यायाच्या बाजूने उभे राहा; अन्यायाला विरोध करणे हे प्रत्येक नागरिकाचे कर्तव्य आहे.",
+                        "समयाची कदर करा; गेलेला वेळ परत येत नाही म्हणून प्रत्येक क्षण महत्त्वाचा आहे.",
+                        "उत्साहाने काम करा; उत्साह हा यशाचा पहिला टप्पा आहे.",
+                        "विनयशील राहा; ज्ञान आणि यश मिळाले तरी गर्व करू नका.",
+                        "सहनशीलता वाढवा; धीर धरणे आणि सहन करणे या गुणांमुळे मन मजबूत होते.",
+                        "आत्मविश्वास जपा; स्वतःवरचा विश्वास डगमगू देऊ नका कारण तोच यशाचा पाया आहे.",
+                        "परिस्थितीशी जुळवून घ्या; बदलत्या काळानुसार स्वतःला बदलणे हे शहाणपणाचे लक्षण आहे.",
+                        "सेवाभावाने काम करा; निस्वार्थ सेवा ही ईश्वराची खरी उपासना आहे.",
+                        "माणुसकी जपा; माणूस म्हणून जगणे आणि इतरांना माणूस समजणे हेच खरे मानवी धर्म आहे."
+                    ]
+                },
+                'dinvishesh': {
+                    title: 'दिन विशेष',
+                    subtitle: 'इतिहासात आजचा दिवस',
+                    icon: '📅',
+                    items: [
+                        "१ जानेवारी – नववर्ष दिन व जागतिक कुटुंब दिन",
+                        "२ जानेवारी – जागतिक अंतःकरण दिन",
+                        "३ जानेवारी – सावित्रीबाई फुले जयंती (महिला शिक्षण दिन)",
+                        "४ जानेवारी – जागतिक ब्रेल दिन",  
+"५ जानेवारी – राष्ट्रीय पक्षी दिन",  
+"६ जानेवारी – जागतिक युद्ध अनाथ दिन",  
+"७ जानेवारी – आंतरराष्ट्रीय टायपिंग दिन",  
+"८ जानेवारी – आफ्रिकन राष्ट्रीय काँग्रेस स्थापना दिन",  
+"९ जानेवारी – प्रवासी भारतीय दिन",  
+"१० जानेवारी – जागतिक हिंदी दिन",  
+"११ जानेवारी – लालबहादूर शास्त्री पुण्यतिथी",  
+"१२ जानेवारी – स्वामी विवेकानंद जयंती व राष्ट्रीय युवा दिन",  
+"१३ जानेवारी – लोहडी उत्सव",  
+"१४ जानेवारी – मकर संक्रांती व उत्तरायण",  
+"१५ जानेवारी – भारतीय लष्कर दिन",  
+"१६ जानेवारी – आंतरराष्ट्रीय खाद्य दिन",  
+"१७ जानेवारी – प्राणिसंवर्धन दिन",  
+"१८ जानेवारी – आंतरराष्ट्रीय पाट्यांचा (विनोद) दिन",  
+"१९ जानेवारी – काश्मिरी हिंदू निर्वासन स्मृतीदिन",  
+"२० जानेवारी – अमरीका राष्ट्राध्यक्ष शपथविधी दिन (ऐतिहासिक महत्त्व)",  
+"२१ जानेवारी – मेघालय, मणिपूर व त्रिपुरा स्थापना दिन",  
+"२२ जानेवारी – शहीद दिन (नेताजी सुभाषचंद्र बोस जन्मदिन)",  
+"२३ जानेवारी – नेताजी सुभाषचंद्र बोस जयंती",  
+"२४ जानेवारी – राष्ट्रीय बालिका दिन",  
+"२५ जानेवारी – राष्ट्रीय मतदार दिन व हिमाचल प्रदेश स्थापना दिन",  
+"२६ जानेवारी – भारताचा प्रजासत्ताक दिन",  
+"२७ जानेवारी – आंतरराष्ट्रीय होलोकॉस्ट स्मृतीदिन",  
+"२८ जानेवारी – लाला लाजपतराय पुण्यतिथी",  
+"२९ जानेवारी – पत्रकार सुरक्षा दिन",  
+"३० जानेवारी – राष्ट्रपिता महात्मा गांधी पुण्यतिथी (शहीद दिन)",  
+"३१ जानेवारी – आंतरराष्ट्रीय झेब्रा दिन",  
+"१ फेब्रुवारी – भारतीय कोस्ट गार्ड दिन",  
+"२ फेब्रुवारी – जागतिक दलदलीचे संवर्धन दिन",  
+"३ फेब्रुवारी – वसंत पंचमी (विद्या व सरस्वती पूजन उत्सव)",  
+"४ फेब्रुवारी – जागतिक कर्करोग दिन",  
+"५ फेब्रुवारी – ख्रिस्ती मिशनरी संत आग्नेस स्मृतीदिन",  
+"६ फेब्रुवारी – महिला जननांग छेदनाविरोधी आंतरराष्ट्रीय दिन",  
+"७ फेब्रुवारी – गुलाब दिन (सामाजिक महत्त्व)",  
+"८ फेब्रुवारी – सुरक्षित इंटरनेट दिन",  
+"९ फेब्रुवारी – दंतचिकित्सक दिन",  
+"१० फेब्रुवारी – राष्ट्रीय किड नियंत्रण दिन",  
+"११ फेब्रुवारी – आंतरराष्ट्रीय महिला व विज्ञान दिन",  
+"१२ फेब्रुवारी – डार्विन दिन",  
+"१३ फेब्रुवारी – जागतिक रेडिओ दिन",  
+"१४ फेब्रुवारी – संत व्हॅलेंटाईन दिन",  
+"१५ फेब्रुवारी – आंतरराष्ट्रीय बाल कर्करोग दिन",  
+"१६ फेब्रुवारी – गुरू रविदास जयंती",  
+"१७ फेब्रुवारी – जागतिक मांजर दिवस",  
+"१८ फेब्रुवारी – तुंगभद्रा पूल सत्याग्रह स्मृतीदिन",  
+"१९ फेब्रुवारी – छत्रपती शिवाजी महाराज जयंती",  
+"२० फेब्रुवारी – जागतिक सामाजिक न्याय दिन",  
+"২১ फेब्रुवारी – आंतरराष्ट्रीय मातृभाषा दिन",  
+"२२ फेब्रुवारी – विश्व विचार दिन (स्काऊट-गाईड)",  
+"२३ फेब्रुवारी – जागतिक शांतता व समज दिन",  
+"२४ फेब्रुवारी – राष्ट्रीय पोलिओ लसीकरण दिन",  
+"२५ फेब्रुवारी – किमान वेतन दिन",  
+"२६ फेब्रुवारी – आंतरराष्ट्रीय पर्यावरण शिक्षण दिन",  
+"२७ फेब्रुवारी – मराठी भाषा दिन",  
+"२८ फेब्रुवारी – राष्ट्रीय विज्ञान दिन",  
+"२९ फेब्रुवारी – दुर्मिळ आजार दिन (लीप वर्ष दिनविशेष)",  
+"१ मार्च – शून्य भेदभाव दिन व जागतिक नागरी संरक्षण दिन",  
+"२ मार्च – आंतरराष्ट्रीय वृद्ध दिन",  
+"३ मार्च – जागतिक वन्यजीव दिन व जागतिक श्रवण दिन",  
+"४ मार्च – राष्ट्रीय सुरक्षा दिन",  
+"५ मार्च – मल्टिपल पर्सनॅलिटी डिसऑर्डर जागरूकता दिन",  
+"६ मार्च – जागतिक दंतचिकित्सा दिन",  
+"७ मार्च – जागतिक कापूस दिन",  
+"८ मार्च – आंतरराष्ट्रीय महिला दिन",  
+"९ मार्च – राष्ट्रीय महिला दिन (भारत)",  
+"१० मार्च – तिबेटी उठाव स्मृतीदिन",  
+"११ मार्च – राष्ट्रीय लसीकरण दिन",  
+"१२ मार्च – दांडी मार्च दिन",  
+"१३ मार्च – जागतिक झोप दिन",  
+"१४ मार्च – पाय दिन व आंतरराष्ट्रीय नदी दिन",  
+"१५ मार्च – जागतिक ग्राहक अधिकार दिन",  
+"१६ मार्च – राष्ट्रीय लसीकरण दिन (भारत)",  
+"१७ मार्च – सेंट पॅट्रिक दिन",  
+"१८ मार्च – जागतिक पुनर्वापर दिन",  
+"१९ मार्च – जागतिक सामाजिक कार्य दिन",  
+"२० मार्च – जागतिक गौरव दिन व आंतरराष्ट्रीय आनंद दिन",  
+"२१ मार्च – जागतिक वन दिन, जागतिक कविता दिन व वंशभेद निर्मूलन दिन",  
+"२२ मार्च – जागतिक जल दिन",  
+"२३ मार्च – शहीद दिन (भगतसिंह, राजगुरु व सुखदेव)",  
+"२४ मार्च – जागतिक क्षयरोग दिन",  
+"२५ मार्च – राष्ट्रीय ध्वज दिन (ग्रीस) व रामनवमी",  
+"२६ मार्च – बांगलादेश स्वातंत्र्य दिन",  
+"२७ मार्च – जागतिक रंगभूमी दिन",  
+"२८ मार्च – जागतिक ऊर्जा दिन",  
+"२९ मार्च – राष्ट्रीय युवक सप्ताह प्रारंभ",  
+"३० मार्च – राजस्थान स्थापना दिन",  
+"३१ मार्च – जागतिक बॅकअप दिन",  
+"१ एप्रिल – हस्यदिन (एप्रिल फूल) व भारतीय रिझर्व्ह बँक स्थापना दिन",  
+"२ एप्रिल – जागतिक ऑटिझम जागरूकता दिन",  
+"३ एप्रिल – स्वातंत्र्यसैनिक बाबू जगजीवन राम जयंती",  
+"४ एप्रिल – नाट्यप्रवर्तक विष्णुदास भावे पुण्यतिथी",  
+"५ एप्रिल – राष्ट्रीय सागरी दिन",  
+"६ एप्रिल – भारतीय जनता पक्ष स्थापना दिन",  
+"७ एप्रिल – जागतिक आरोग्य दिन",  
+"८ एप्रिल – भारतीय रेल्वे स्थापना दिन",  
+"९ एप्रिल – क्रांतिकारक वीर सावरकरांच्या पत्नी यमुनाबाईंचा स्मृतिदिन",  
+"१० एप्रिल – जागतिक होमिओपॅथी दिन",  
+"११ एप्रिल – महात्मा ज्योतिबा फुले जयंती",  
+"१२ एप्रिल – मानव अंतराळ उड्डाण दिन",  
+"१३ एप्रिल – जलियांवाला बाग हत्याकांड स्मृतीदिन",  
+"१४ एप्रिल – डॉ. बाबासाहेब आंबेडकर जयंती",  
+"१५ एप्रिल – हिमाचल प्रदेश स्थापना दिन",  
+"१६ एप्रिल – जागतिक आवाज दिवस",  
+"१७ एप्रिल – हायकू दिन",  
+"१८ एप्रिल – जागतिक वारसा दिन",  
+"१९ एप्रिल – जागतिक यकृत दिन",  
+"२० एप्रिल – चीनचे नेते ल्यू शाओकी स्मृतिदिन",  
+"२१ एप्रिल – राष्ट्रीय सिव्हिल सर्व्हिसेस दिन",  
+"२२ एप्रिल – जागतिक पृथ्वी दिन",  
+"२३ एप्रिल – जागतिक पुस्तक व हक्क दिन",  
+"२४ एप्रिल – राष्ट्रीय पंचायती राज दिन",  
+"२५ एप्रिल – जागतिक मलेरिया दिन",  
+"२६ एप्रिल – जागतिक बौद्धिक संपदा हक्क दिन",  
+"२७ एप्रिल – दक्षिण आफ्रिकेचा स्वातंत्र्य दिन",  
+"२८ एप्रिल – जागतिक कामगार सुरक्षा व आरोग्य दिन",  
+"२९ एप्रिल – आंतरराष्ट्रीय नृत्य दिन",  
+"३० एप्रिल – आयुष्मान भारत दिन",  
+"१ मे – महाराष्ट्र दिन व कामगार दिन",  
+"२ मे – जागतिक ट्युनिशिया हंगर स्ट्राइक स्मृतीदिन",  
+"३ मे – जागतिक प्रेस स्वातंत्र्य दिन",  
+"४ मे – आंतरराष्ट्रीय अग्निशमन दल दिन",  
+"५ मे – जागतिक दाई दिन",  
+"६ मे – जागतिक रंगभूमी कलाकार दिन",  
+"७ मे – गुरुदेव रवींद्रनाथ टागोर जयंती",  
+"८ मे – जागतिक रेडक्रॉस दिन",  
+"९ मे – विजय दिन (रशिया)",  
+"१० मे – १८५७ च्या स्वातंत्र्य संग्रामाचा प्रारंभ दिन",  
+"११ मे – राष्ट्रीय तंत्रज्ञान दिन",  
+"१२ मे – आंतरराष्ट्रीय परिचारिका दिन",  
+"१३ मे – संत ज्ञानेश्वर माउली पुण्यतिथी",  
+"१४ मे – मातृदिन (मे महिन्याचा दुसरा रविवार)",  
+"१५ मे – आंतरराष्ट्रीय कुटुंब दिन",  
+"१६ मे – आंतरराष्ट्रीय प्रकाश दिन",  
+"१७ मे – जागतिक दूरसंचार दिन व उच्च रक्तदाब दिन",  
+"१८ मे – आंतरराष्ट्रीय संग्रहालय दिन",  
+"१९ मे – मलकापूरच्या क्रांतिकारी भाऊसाहेब हिरे स्मृतिदिन",  
+"२० मे – जागतिक मधमाशी दिन",  
+"२१ मे – राजीव गांधी पुण्यतिथी व राष्ट्रीय दहशतवाद विरोधी दिन",  
+"२२ मे – जागतिक जैवविविधता दिन",  
+"२३ मे – भगिनी निवेदिता जयंती",  
+"२४ मे – कॉमनवेल्थ दिन",  
+"२५ मे – आफ्रिका दिन",  
+"२६ मे – जागतिक बौद्ध दिन",  
+"२७ मे – पंडित जवाहरलाल नेहरू पुण्यतिथी",  
+"२८ मे – जागतिक मासिक पाळी स्वच्छता दिन",  
+"२९ मे – आंतरराष्ट्रीय शांतीरक्षक दिन",  
+"३० मे – गोवा मुक्ती संग्राम स्मृतिदिन",  
+"३१ मे – जागतिक तंबाखू निषेध दिन",  
+"१ जून – जागतिक पालक दिन",  
+"२ जून – तेलंगणा राज्य स्थापना दिन",  
+"३ जून – आंतरराष्ट्रीय सायकल दिन",  
+"४ जून – आंतरराष्ट्रीय बालहक्क दिन",  
+"५ जून – जागतिक पर्यावरण दिन",  
+"६ जून – हुतात्मा दिन (पुणे), नाथ पै पुण्यतिथी",  
+"७ जून – जागतिक अन्नसुरक्षा दिन",  
+"८ जून – जागतिक महासागर दिन",  
+"९ जून – गोवा क्रांती दिन",  
+"१० जून – जागतिक बालमजुरी विरोधी दिन",  
+"११ जून – क्रांतिकारक वसंत दत्तात्रेय बापट पुण्यतिथी",  
+"१२ जून – जागतिक बालमजुरी निषेध दिन",  
+"१३ जून – लोहमार्ग सुरक्षा दिन",  
+"१४ जून – जागतिक रक्तदान दिन",  
+"१५ जून – जागतिक वारा दिन",  
+"१६ जून – आंतरराष्ट्रीय कुटुंब सहाय्य दिन",  
+"१७ जून – वाळवंट व दुष्काळ विरोधी आंतरराष्ट्रीय दिन",  
+"१८ जून – आंतरराष्ट्रीय पिकनिक दिन",  
+"१९ जून – जागतिक शौचालय दिन",  
+"२० जून – जागतिक निर्वासित दिन",  
+"२१ जून – आंतरराष्ट्रीय योग दिन व जागतिक संगीत दिन",  
+"२२ जून – क्रांतिकारक बटुकेश्वर दत्त पुण्यतिथी",  
+"२३ जून – आंतरराष्ट्रीय विधवा दिन व संयुक्त राष्ट्र सार्वजनिक सेवा दिन",  
+"२४ जून – सेंट जॉन फेस्टिव्हल (गोवा)",  
+"२५ जून – आपत्कालीन स्थिती स्मृतीदिन (१९७५)",  
+"২৬ जून – जागतिक अंमली पदार्थ विरोधी दिन व अत्याचारविरोधी दिन",  
+"२७ जून – जागतिक लघु व मध्यम उद्योग दिन",  
+"२८ जून – जागतिक मेंदू पक्षाघात जागरूकता दिन",  
+"२९ जून – राष्ट्रीय सांख्यिकी दिन",  
+"३० जून – जागतिक सोशल मीडिया दिन",  
+"१ जुलै – आंतरराष्ट्रीय कर्करोग जागरूकता दिन",  
+"२ जुलै – राष्ट्रीय बांधकाम दिन",  
+"३ जुलै – जागतिक दिवस (बायोडायव्हर्सिटी संरक्षण)",  
+"४ जुलै – अमेरिका स्वतंत्रता दिन",  
+"५ जुलै – आंतरराष्ट्रीय भ्रष्टाचार विरोधी दिन",  
+"६ जुलै – जागतिक चंद्र दिन",  
+"७ जुलै – जागतिक कपडा व फॅशन दिन",  
+"८ जुलै – जागतिक जनसंख्या दिन",  
+"९ जुलै – शहीद दिन (भारतीय क्रांतिकारी), अमृतसर स्मृतीदिन",  
+"१० जुलै – जागतिक आपत्ती प्रतिबंध दिन",  
+"११ जुलै – राष्ट्रीय शिक्षक दिन (भारतातील काही भाग)",  
+"१२ जुलै – जागतिक योग शिक्षण दिन",  
+"१३ जुलै – जागतिक गाणी दिन",  
+"१४ जुलै – फ्रान्स स्वतंत्रता दिन (बास्टील दिवस)",  
+"१५ जुलै – आंतरराष्ट्रीय किमया दिवस",  
+"१६ जुलै – जागतिक सण दिन (लोककला उत्सव)",  
+"१७ जुलै – राष्ट्रीय रक्तदाता दिन",  
+"१८ जुलै – आंतरराष्ट्रीय ई-शिक्षण दिन",  
+"१९ जुलै – जागतिक फोटोग्राफी दिन",  
+"२० जुलै – आंतरराष्ट्रीय आदिवासी भाषा दिन",  
+"२१ जुलै – आंतरराष्ट्रीय स्मृती दिन",  
+"२२ जुलै – जागतिक टायफाइड जागरूकता दिन",  
+"२३ जुलै – जागतिक हायड्रोजन दिन",  
+"२४ जुलै – जागतिक मोकळी हवा दिन",  
+"२५ जुलै – राष्ट्रीय पाणी संसाधन दिन",  
+"२६ जुलै – आंतरराष्ट्रीय महिला सशक्तिकरण दिन",  
+"२७ जुलै – जागतिक स्नायू व व्यायाम दिन",  
+"२८ जुलै – आंतरराष्ट्रीय उपग्रह दिन",  
+"२९ जुलै – जागतिक टुंड्रा दिन",  
+"३० जुलै – जागतिक मित्रता दिन",  
+"३१ जुलै – आंतरराष्ट्रीय शहाणपण दिन",  
+"१ ऑगस्ट – राष्ट्रीय सायबर सुरक्षा दिन",  
+"२ ऑगस्ट – आंतरराष्ट्रीय वन्यजीव दिन",  
+"३ ऑगस्ट – राष्ट्रीय खनन दिन",  
+"४ ऑगस्ट – आंतरराष्ट्रीय वृद्ध दिन",  
+"५ ऑगस्ट – भारतीय राज्यघटनेचा स्वीकार दिन",  
+"६ ऑगस्ट – जागतिक युद्धविराम स्मृती दिन",  
+"७ ऑगस्ट – आंतरराष्ट्रीय चष्मा दिन",  
+"८ ऑगस्ट – जागतिक काकडी दिन",  
+"९ ऑगस्ट – नागपूर स्थापना दिन",  
+"१० ऑगस्ट – जागतिक ग्रामीन विकास दिन",  
+"११ ऑगस्ट – राष्ट्रीय युवा दिन (भारत)",  
+"१२ ऑगस्ट – जागतिक शिशु दिवस",  
+"१३ ऑगस्ट – भारतीय लष्कर स्थापना दिन",  
+"१४ ऑगस्ट – पाकिस्तान स्वतंत्रता दिन",  
+"१५ ऑगस्ट – भारत स्वतंत्रता दिन",  
+"१६ ऑगस्ट – जागतिक भोजन सुरक्षा दिन",  
+"१७ ऑगस्ट – आंतरराष्ट्रीय न्याय दिन",  
+"१८ ऑगस्ट – राष्ट्रीय आपत्ती व्यवस्थापन दिन",  
+"१९ ऑगस्ट – जागतिक मानवाधिकार दिन",  
+"२० ऑगस्ट – राष्ट्रीय तांत्रिक शिक्षण दिन",  
+"२१ ऑगस्ट – आंतरराष्ट्रीय शांती दिन",  
+"२२ ऑगस्ट – राष्ट्रीय आपत्ती प्रतिबंध दिन",  
+"२३ ऑगस्ट – जागतिक समुद्र दिन",  
+"२४ ऑगस्ट – राष्ट्रीय खेल दिन",  
+"२५ ऑगस्ट – जागतिक लष्कर व साहस दिन",  
+"२६ ऑगस्ट – आंतरराष्ट्रीय महिला सशक्तिकरण दिन",  
+"२७ ऑगस्ट – राष्ट्रीय पोषण दिन",  
+"२८ ऑगस्ट – जागतिक सिगारेट निषेध दिन",  
+"२९ ऑगस्ट – जागतिक शैक्षणिक सहाय्यक दिन",  
+"३० ऑगस्ट – राष्ट्रीय विज्ञान दिन",  
+"३१ ऑगस्ट – आंतरराष्ट्रीय भाषांतर दिन",  
+"१ सप्टेंबर – जागतिक हृदय दिन",  
+"२ सप्टेंबर – राष्ट्रीय शिक्षक दिन (भारत)",  
+"३ सप्टेंबर – आंतरराष्ट्रीय चष्मा दिन",  
+"४ सप्टेंबर – जागतिक मूळ वन दिन",  
+"५ सप्टेंबर – आंतरराष्ट्रीय ब्लॉगर्स दिन",  
+"६ सप्टेंबर – राष्ट्रीय नागरिक सुरक्षा दिन",  
+"७ सप्टेंबर – जागतिक साठेपणा व संरक्षण दिन",  
+"८ सप्टेंबर – जागतिक साक्षरता दिन",  
+"९ सप्टेंबर – राष्ट्रीय पोषण दिन",  
+"१० सप्टेंबर – आंतरराष्ट्रीय कृषि दिन",  
+"११ सप्टेंबर – जागतिक शांतता व स्मृती दिन",  
+"१२ सप्टेंबर – जागतिक प्रजनन स्वास्थ्य दिन",  
+"१३ सप्टेंबर – आंतरराष्ट्रीय प्राणी संरक्षण दिन",  
+"१४ सप्टेंबर – राष्ट्रीय शिक्षक दिन (आंतरराष्ट्रीय मान्यता)",  
+"१५ सप्टेंबर – जागतिक साफसफाई दिन",  
+"१६ सप्टेंबर – जागतिक ओझोन संरक्षण दिन",  
+"१७ सप्टेंबर – राष्ट्रीय सुरक्षा दिन",  
+"१८ सप्टेंबर – आंतरराष्ट्रीय समुद्र दिन",  
+"१९ सप्टेंबर – जागतिक शांति व मानवाधिकार दिन",  
+"२० सप्टेंबर – जागतिक एचआयव्ही/एड्स जागरूकता दिन",  
+"२१ सप्टेंबर – जागतिक शांति दिन व वृक्षारोपण दिन",  
+"२२ सप्टेंबर – जागतिक कार्बन नियंत्रण दिन",  
+"२३ सप्टेंबर – आंतरराष्ट्रीय शैक्षणिक दिन",  
+"२४ सप्टेंबर – जागतिक जीवसृष्टी दिन",  
+"२५ सप्टेंबर – जागतिक अपंग दिन",  
+"२६ सप्टेंबर – जागतिक भूकंप जागरूकता दिन",  
+"२७ सप्टेंबर – जागतिक पर्यटन दिन",  
+"२८ सप्टेंबर – राष्ट्रीय विज्ञान व तंत्रज्ञान दिन",  
+"२९ सप्टेंबर – जागतिक हृदय व रक्तदान दिन",  
+"३० सप्टेंबर – आंतरराष्ट्रीय लायब्ररी दिन",  
+"१ ऑक्टोबर – आंतरराष्ट्रीय वृद्ध दिन",  
+"२ ऑक्टोबर – गांधी जयंती व आंतरराष्ट्रीय अहिंसा दिन",  
+"३ ऑक्टोबर – जागतिक जानवर दिन",  
+"४ ऑक्टोबर – आंतरराष्ट्रीय शिक्षण दिन",  
+"५ ऑक्टोबर – जागतिक शिक्षक दिन",  
+"६ ऑक्टोबर – जागतिक मानवाधिकार दिन",  
+"७ ऑक्टोबर – राष्ट्रीय वॉटर वॉच दिन",  
+"८ ऑक्टोबर – जागतिक मानसिक आरोग्य दिन",  
+"९ ऑक्टोबर – आंतरराष्ट्रीय पोस्ट दिन",  
+"१० ऑक्टोबर – जागतिक मानसिक आरोग्य जागरूकता दिन",  
+"११ ऑक्टोबर – राष्ट्रीय सुरक्षा दिन",  
+"१२ ऑक्टोबर – जागतिक चंद्रदिन",  
+"१३ ऑक्टोबर – जागतिक प्रौद्योगिकी दिन",  
+"१४ ऑक्टोबर – आंतरराष्ट्रीय सर्जन दिन",  
+"१५ ऑक्टोबर – जागतिक महिला न्याय दिन",  
+"१६ ऑक्टोबर – जागतिक अन्न सुरक्षा दिन",  
+"१७ ऑक्टोबर – आंतरराष्ट्रीय शहरी योजना दिन",  
+"१८ ऑक्टोबर – राष्ट्रीय पोषण दिन",  
+"१९ ऑक्टोबर – जागतिक समुद्र दिन",  
+"२० ऑक्टोबर – जागतिक सांस्कृतिक दिन",  
+"२१ ऑक्टोबर – आंतरराष्ट्रीय शांती दिन",  
+"२२ ऑक्टोबर – जागतिक रेडक्रॉस दिन",  
+"२३ ऑक्टोबर – जागतिक एचआयव्ही/एड्स जागरूकता दिन",  
+"२४ ऑक्टोबर – संयुक्त राष्ट्र स्थापना दिन",  
+"२५ ऑक्टोबर – जागतिक माहिती सुरक्षितता दिन",  
+"२६ ऑक्टोबर – राष्ट्रीय आपत्ती व्यवस्थापन दिन",  
+"२७ ऑक्टोबर – जागतिक मीडिया दिवस",  
+"२८ ऑक्टोबर – राष्ट्रीय ऊर्जा दिन",  
+"२९ ऑक्टोबर – जागतिक खाद्य दिन",  
+"३० ऑक्टोबर – जागतिक त्रासदायक पदार्थ विरोधी दिन",  
+"३१ ऑक्टोबर – हैलोविन उत्सव",  
+"१ नोव्हेंबर – राष्ट्रीय वकिल दिन",  
+"२ नोव्हेंबर – नागपूर सतीर्थ दिन",  
+"३ नोव्हेंबर – जागतिक विज्ञान दिन",  
+"४ नोव्हेंबर – आंतरराष्ट्रीय ब्रँड जागरूकता दिन",  
+"५ नोव्हेंबर – गीता जयंती",  
+"६ नोव्हेंबर – राष्ट्रीय सुरक्षा दिन",  
+"७ नोव्हेंबर – जागतिक नगर नियोजन दिन",  
+"८ नोव्हेंबर – जागतिक तंबाखू निषेध दिन",  
+"९ नोव्हेंबर – जागतिक फसवणूक जागरूकता दिन",  
+"१० नोव्हेंबर – आंतरराष्ट्रीय विज्ञान व तंत्रज्ञान दिन",  
+"११ नोव्हेंबर – राष्ट्रीय बाल दिन (भारत)",  
+"१२ नोव्हेंबर – आंतरराष्ट्रीय विज्ञान शिक्षक दिन",  
+"१३ नोव्हेंबर – राष्ट्रिय किशोर दिन",  
+"१४ नोव्हेंबर – बालदिन व जयंती (पंडित नेहरू)",  
+"१५ नोव्हेंबर – जागतिक शिशु दिवस",  
+"१६ नोव्हेंबर – जागतिक टॉलरेंस व अहिंसा दिन",  
+"१७ नोव्हेंबर – आंतरराष्ट्रीय विद्यार्थी दिन",  
+"१८ नोव्हेंबर – राष्ट्रीय विज्ञान दिन",  
+"१९ नोव्हेंबर – आंतरराष्ट्रीय पुरुष दिन",  
+"२० नोव्हेंबर – आंतरराष्ट्रीय बालदिन व संयुक्त राष्ट्र बाल हक्क दिन",  
+"२१ नोव्हेंबर – जागतिक शांती दिन",  
+"२२ नोव्हेंबर – राष्ट्रीय शिक्षक दिन",  
+"२३ नोव्हेंबर – जागतिक डायबिटीज दिवस",  
+"२४ नोव्हेंबर – संयुक्त राष्ट्र सेवा दिन",  
+"२५ नोव्हेंबर – जागतिक महिला विरोध दिन",  
+"२६ नोव्हेंबर – भारतात शहीद दिन (१९५१ स्मृतीदिन)",  
+"२७ नोव्हेंबर – आंतरराष्ट्रीय सामाजिक न्याय दिन",  
+"२८ नोव्हेंबर – जागतिक लष्करी साजेसा दिन",  
+"२९ नोव्हेंबर – राष्ट्रीय संरक्षण दिन",  
+"३० नोव्हेंबर – जागतिक AIDS जागरूकता दिन",  
+"१ डिसेंबर – जागतिक एचआयव्ही/एड्स जागरूकता दिन",  
+"२ डिसेंबर – राष्ट्रीय फायर सर्व्हिस दिन",  
+"३ डिसेंबर – जागतिक अपंग दिन",  
+"४ डिसेंबर – आंतरराष्ट्रीय संस्कृती दिन",  
+"५ डिसेंबर – जागतिक मोकळा वीज दिन",  
+"६ डिसेंबर – आंतरराष्ट्रीय मानवाधिकार दिन",  
+"७ डिसेंबर – राष्ट्रीय कृषी दिन",  
+"८ डिसेंबर – जागतिक सायबर सुरक्षा जागरूकता दिन",  
+"९ डिसेंबर – राष्ट्रीय शिक्षक दिन",  
+"१० डिसेंबर – जागतिक मानवाधिकार दिन",  
+"११ डिसेंबर – आंतरराष्ट्रीय पर्वतारोहण दिन",  
+"१२ डिसेंबर – राष्ट्रीय विज्ञान व तंत्रज्ञान दिन",  
+"१३ डिसेंबर – जागतिक ओझोन दिन",  
+"१४ डिसेंबर – राष्ट्रीय बालशिक्षण दिन",  
+"१५ डिसेंबर – जागतिक चहा दिन",  
+"१६ डिसेंबर – भारतात शहीद दिन (१९७१ स्मृतीदिन)",  
+"१७ डिसेंबर – राष्ट्रीय आपत्ती व्यवस्थापन दिन",  
+"१८ डिसेंबर – जागतिक सहिष्णुता दिन",  
+"१९ डिसेंबर – आंतरराष्ट्रीय मोजणी दिन",  
+"२० डिसेंबर – राष्ट्रीय मानवाधिकार दिन",  
+"२१ डिसेंबर – जागतिक उर्जा बचत दिन",  
+"२२ डिसेंबर – राष्ट्रीय सांस्कृतिक दिन",  
+"२३ डिसेंबर – आंतरराष्ट्रीय विमान दिन",  
+"२४ डिसेंबर – जागतिक हॉकी दिन",  
+"२५ डिसेंबर – ख्रिस्तमस सण",  
+"२६ डिसेंबर – राष्ट्रीय समुद्र संरक्षण दिन",  
+"२७ डिसेंबर – जागतिक निसर्ग दिन",  
+"२८ डिसेंबर – राष्ट्रीय युवा दिन",  
+"२९ डिसेंबर – जागतिक ऊर्जा जागरूकता दिन",  
+"३० डिसेंबर – राष्ट्रीय विज्ञान व तंत्रज्ञान दिन",  
+"३१ डिसेंबर – नववर्ष पूर्व संध्याकाळ साजरी करण्याचा दिन",
+                    ]
+                },
+                'arogya': {
+                    title: 'आरोग्य संदेश',
+                    subtitle: 'आरोग्याची माहिती',
+                    icon: '🏥',
+                    items: [
+                        "सकाळची हवा, ताजी घेऊ, शरीराला जीवन देऊ.",
+                        "चला थोडं चालू या, हृदय हसत राहो निरुपद्रवी हा.",
+                        "रोज किमान ८ ग्लास पाणी प्या; शरीरातील विषारी पदार्थ बाहेर काढण्यासाठी पाणी आवश्यक आहे.",
+                        "जेवणानंतर लगेच झोपू नका; किमान २ तास अंतर ठेवा जेणेकरून पचन योग्य होईल.",
+                        "मोबाईल वापर मर्यादित करा; डोळ्यांना विश्रांती द्या आणि मानेचा ताण टाळा.",
+                        "दररोज किमान ३० मिनिटे चालणे आवश्यक; चालणे हा सर्वोत्तम व्यायाम आहे.",
+                        "मीठ आणि साखरेचा वापर कमी करा; उच्च रक्तदाब आणि मधुमेह टाळता येईल.",
+                        "हिरव्या पालेभाज्या रोज खा; त्यात लोह आणि जीवनसत्त्वे भरपूर असतात.",
+                        "दुधाचे पदार्थ घ्या; कॅल्शियम हाडांसाठी आवश्यक आहे.",
+                        "तळलेले पदार्थ कमी खा; ते कोलेस्टेरॉल वाढवतात आणि हृदयासाठी हानिकारक आहेत.",
+                        "योगासने करा; शरीर लवचिक राहते आणि मन शांत होते.",
+                        "रात्री ७-८ तास झोप घ्या; चांगली झोप आरोग्यासाठी अत्यावश्यक आहे.",
+                        "नाश्ता कधीही टाळू नका; दिवसाची सुरुवात पौष्टिक नाश्त्याने करा.",
+                        "कच्चे कांदे आणि लसूण खा; रोगप्रतिकारक शक्ती वाढते.",
+                        "आंबा, संत्री, मोसंबी खा; व्हिटॅमिन सी भरपूर मिळते.",
+                        "तणावमुक्त राहा; तणाव अनेक आजारांचे मूळ आहे.",
+                        "खोकताना आणि शिंकताना रुमाल वापरा; संसर्ग टाळता येतो.",
+                        "हात वारंवार स्वच्छ धुवा; बहुतेक आजार घाणेरड्या हातांमुळे पसरतात.",
+                        "सूर्यप्रकाशात थोडा वेळ घालवा; व्हिटॅमिन डी मिळते.",
+                        "अति औषधे टाळा; डॉक्टरांच्या सल्ल्याशिवाय औषधे घेऊ नका.",
+                        "दात दिवसातून दोनदा घासा; तोंडाची स्वच्छता आरोग्यासाठी महत्त्वाची आहे.",
+                        "थंड पाणी पिऊ नका; नेहमी कोमट पाणी प्या.",
+                        "जिना चढताना लिफ्टऐवजी पायऱ्या वापरा; चांगला व्यायाम होतो.",
+                        "रोज आंघोळ करा; त्वचा स्वच्छ राहते आणि ताजेपणा मिळतो.",
+                        "डोळ्यांसाठी व्यायाम करा; दूरच्या वस्तू पाहा, डोळे फिरवा.",
+                        "पावसाळ्यात उकळलेले पाणी प्या; जलजन्य आजार टाळता येतात.",
+                        "केळी रोज खा; पोटॅशियम भरपूर मिळते आणि रक्तदाब नियंत्रित राहतो.",
+                        "बादाम, अक्रोड खा; मेंदूसाठी उत्तम आहेत.",
+                        "अंकुरलेले कडधान्य खा; प्रथिने आणि फायबर भरपूर मिळतात.",
+                        "रात्री हलके जेवण घ्या; पचनक्रिया सुधारते आणि झोप चांगली येते.",
+                        "गरम पाण्याची वाफ घ्या; सर्दी-खोकल्यात आराम मिळतो.",
+                        "नियमित आरोग्य तपासणी करा; आजार लवकर समजतात आणि उपचार सोपे होतात.",
+                        "सायकल चालवा; पाय, कंबर मजबूत होतात.",
+                        "ताजे फळे खा; पॅकेट बंद पदार्थ टाळा.",
+                        "खूप गोड टाळा; दात खराब होतात आणि वजन वाढते.",
+                        "भरपूर फायबरयुक्त अन्न खा; बद्धकोष्ठता टाळता येते.",
+                        "श्वासोच्छवासाचे व्यायाम करा; फुफ्फुसे मजबूत होतात.",
+                        "चहा-कॉफी मर्यादित प्या; जास्त कॅफीन हानिकारक आहे.",
+                        "भाज्यांचे सूप प्या; पोषक आणि पचायला हलके असते.",
+                        "रोज थोडे लोणी खा; व्हिटॅमिन ए आणि डी मिळते.",
+                        "मसालेदार अन्न कमी खा; पोटाचे विकार टाळता येतात.",
+                        "दही रोज खा; पचनशक्ती सुधारते आणि थंडपणा मिळतो.",
+                        "गाजराचा रस प्या; डोळ्यांसाठी उत्तम आहे.",
+                        "तुळशीचे पान रोज खा; रोगप्रतिकारक शक्ती वाढते.",
+                        "आवळा खा किंवा रस प्या; व्हिटॅमिन सी चा उत्तम स्रोत आहे.",
+                        "जास्त वेळ एकाच जागी बसू नका; मधूनमधून उठून फिरा.",
+                        "चांगली पवित्रा ठेवा; बसताना, उभे राहताना पाठ सरळ ठेवा.",
+                        "कानात काडी घालू नका; कान नैसर्गिकरित्या स्वच्छ होतात.",
+                        "जेवताना टीव्ही पाहू नका; जेवणावर लक्ष द्या आणि चांगले चावून खा.",
+                        "उन्हाळ्यात ताक, कैरीपन्हा, कोकम शरबत प्या; शरीर थंड राहते.",
+                        "हिवाळ्यात गुळ, तीळ खा; शरीराला उष्णता मिळते.",
+                        "पुरेशी प्रथिने घ्या; डाळी, दूध, अंडी, मासे खा."
+                    ]
+                },
+                'chintan': {
+                    title: 'चिंतन',
+                    subtitle: 'खोल विचार',
+                    icon: '🧘',
+                    items: [
+                        "यशस्वी होण्यासाठी फक्त प्रयत्न नव्हे, तर सातत्य आवश्यक असतं. एकदा अपयश आलं म्हणून थांबणं म्हणजे स्वतःच्या क्षमतेचा अपमान करणं. - ए. पी. जे. अब्दुल कलाम",
+                        "जीवन म्हणजे एक सतत चालणारी नदी आहे; ती कधी थांबत नाही, फक्त वळणे घेत पुढे जाते. आपणही तिच्यासारखे वाहत राहिले पाहिजे, अडथळ्यांना वळसा घालत पुढे जाले पाहिजे. - स्वामी विवेकानंद",
+                        "माणसाचे खरे स्वरूप त्याच्या विचारांमध्ये दडलेले असते. जे तो विचार करतो तेच तो बनतो. म्हणून विचारांची शुद्धता ही जीवनाची शुद्धता आहे. - महात्मा गांधी",
+                        "धर्म म्हणजे माणुसकी आहे. जो माणसाला माणूस समजतो तोच खरा धार्मिक आहे. धर्माने माणसांमध्ये फूट पाडू नये. - संत गाडगे बाबा",
+                        "समता, बंधुता आणि स्वातंत्र्य या तीन तत्त्वांवर समाज उभा राहिला पाहिजे. यापैकी एक कमी झाले तरी समाज कोलमडतो. - डॉ. बाबासाहेब आंबेडकर",
+                        "अहिंसा ही सर्वात मोठी शक्ती आहे. हिंसेने कधीही शाश्वत विजय मिळत नाही. प्रेम आणि करुणा यांनीच जग जिंकता येते. - महात्मा गांधी",
+                        "मनुष्याचे जीवन क्षणभंगुर आहे. या अल्पकाळात काहीतरी चांगले करून जाणे हेच जीवनाचे सार्थक आहे. - स्वामी रामदास",
+                        "विचारांची स्वच्छता ही मनाची स्वच्छता आहे. जसे विचार तसे आचार आणि जसे आचार तसे जीवन घडते. - आचार्य विनोबा भावे",
+                        "कष्ट हाच जीवनाचा गुरु आहे. सुखात माणूस शिकत नाही, दुःखातच खरे शिक्षण मिळते. - रवींद्रनाथ टागोर",
+                        "स्वावलंबन हे जीवनाचे मूळ तत्त्व आहे. जो स्वतःच्या पायावर उभा राहतो तोच दुसऱ्यांना आधार देऊ शकतो. - दादोबा पांडुरंग तर्खडकर",
+                        "भाषा ही विचारांची वाहक आहे. मातृभाषेतच माणूस सर्वोत्तम विचार करू शकतो आणि व्यक्त करू शकतो. - लोकसंत बाबा आमटे",
+                        "निसर्ग हा आपला गुरु आहे. त्याच्याकडून आपण सतत शिकत राहिले पाहिजे. निसर्गाचे नियम कधीही बदलत नाहीत. - अण्णा भाऊ साठे",
+                        "मृत्यू ही जीवनाची शेवटची सत्य नाही, ती एक नवीन प्रवासाची सुरुवात आहे. जन्म आणि मृत्यू हे निसर्गाचे चक्र आहे. - संत कबीर",
+                        "आनंद बाहेर शोधू नका, तो आत आहे. जो आत शोधतो त्याला तो सापडतो. बाह्य सुख क्षणिक आहे, अंतर्मुख आनंद शाश्वत आहे. - ओशो रजनीश",
+                        "समय हा सर्वात मोठा शिक्षक आहे. वेळ कोणासाठी थांबत नाही. जो वेळेचे मूल्य जाणतो तोच यशस्वी होतो. - चाणक्य",
+                        "मैत्री ही जीवनाची संपत्ती आहे. खरा मित्र हजार नातेवाईकांपेक्षा जवळचा असतो. मैत्रीत स्वार्थ नसतो. - अरस्तू",
+                        "शांती ही बाह्य परिस्थितीवर अवलंबून नसते, ती मनाची अवस्था आहे. शांत मन हेच सर्व सुखांचे मूळ आहे. - दलाई लामा",
+                        "करुणा ही मानवतेची ओळख आहे. ज्याच्या मनात करुणा नाही तो माणूस नाही. करुणेतूनच प्रेम जन्माला येते. - मदर तेरेसा",
+                        "विश्वास हा सर्व नात्यांचा पाया आहे. विश्वास तुटला की नाती तुटतात. विश्वास जपणे हे मोठे कर्तव्य आहे. - स्वामी समर्थ",
+                        "त्याग हा जीवनाचा सर्वोच्च आदर्श आहे. जो त्याग करतो तोच खऱ्या अर्थाने घेतो. त्यागातच खरा आनंद आहे. - स्वामी विवेकानंद",
+                        "सत्य हे कधीही लपत नाही. ते काही काळ दडले जाऊ शकते पण शेवटी प्रकट होतेच. सत्याची शक्ती अमोघ आहे. - महात्मा गांधी",
+                        "विनम्रता ही ज्ञानाची पहिली पायरी आहे. जो विनम्र आहे तोच शिकू शकतो. अहंकार ज्ञानाचा शत्रू आहे. - संत एकनाथ",
+                        "सेवा ही ईश्वराची पूजा आहे. जो माणसाची सेवा करतो तो ईश्वराची सेवा करतो. निस्वार्थ सेवा हेच खरे धर्म आहे. - स्वामी रामकृष्ण परमहंस",
+                        "धैर्य हे यशाचे मूळ आहे. जो धैर्य धरतो त्याला यश मिळतेच. अधीरता अपयशाचे कारण बनते. - छत्रपती शिवाजी महाराज",
+                        "न्याय हा समाजाचा पाया आहे. जिथे न्याय नाही तिथे समाज टिकत नाही. न्यायासाठी लढणे हे कर्तव्य आहे. - न्यायमूर्ती रानडे",
+                        "स्वप्न पाहणे चांगले आहे पण त्यासाठी जागे राहून कष्ट करणे अधिक महत्त्वाचे आहे। स्वप्न आणि कर्म यांचा मेळ आवश्यक आहे। - डॉ. ए.पी.जे. अब्दुल कलाम",
+                        "आत्मविश्वास हा यशाचा पहिला टप्पा आहे। जो स्वतःवर विश्वास ठेवतो त्याच्यावर जग विश्वास ठेवते। - स्वामी विवेकानंद",
+                        "परिवर्तन हे जीवनाचे नियम आहे। जो बदलत नाही तो मागे राहतो। बदलाला स्वीकारणे हे शहाणपण आहे। - चार्ल्स डार्विन",
+                        "एकाग्रता ही यशाची गुरुकिल्ली आहे। जो एकाग्र होतो त्याला कोणतेही कार्य अशक्य वाटत नाही। - स्वामी विवेकानंद",
+                        "प्रयत्न हाच यशाचा मंत्र आहे। प्रयत्नांची परिसीमा नाही। जो प्रयत्न करतो त्याला यश मिळतेच। - संत तुकाराम",
+                        "संयम हा जीवनाचा आधार आहे। इंद्रियांवर संयम, विचारांवर संयम आणि वाणीवर संयम आवश्यक आहे। - महावीर स्वामी",
+                        "आशा ही जीवनाची प्रेरणा आहे। आशा सोडू नका। अंधारात प्रकाशाची आशा धरणे हेच जीवन आहे। - पांडुरंग शास्त्री आठवले",
+                        "कृतज्ञता ही मनुष्याची खरी संपत्ती आहे। जो कृतज्ञ आहे तो सदैव आनंदी राहतो। - संत नामदेव",
+                        "साधेपणा हा जीवनाचा खरा अलंकार आहे। साध्या जीवनात मोठे विचार असतात। - महात्मा गांधी",
+                        "अनुभव हा सर्वोत्तम शिक्षक आहे। जो अनुभवातून शिकतो तो कधीही चुकत नाही। - बेंजामिन फ्रँकलिन",
+                        "क्षमा ही वीरांची शोभा आहे। जो क्षमा करतो तो महान आहे। क्षमेने मन हलके होते। - महात्मा गांधी",
+                        "शिस्त ही यशाची पहिली पायरी आहे। शिस्तबद्ध जीवन हे यशस्वी जीवन आहे। - डॉ. बाबासाहेब आंबेडकर",
+                        "मनुष्य हा सामाजिक प्राणी आहे। समाजाशिवाय मनुष्याचे अस्तित्व नाही। समाजसेवा हेच खरे मानवधर्म आहे। - प्लेटो",
+                        "विवेक हा मनुष्याचा खरा मार्गदर्शक आहे। विवेकाने घेतलेले निर्णय कधीही चुकत नाहीत। - सॉक्रेटिस",
+                        "प्रकृती ही आपली माता आहे। तिची काळजी घेणे हे आपले कर्तव्य आहे। प्रकृतीचे संतुलन राखणे आवश्यक आहे। - वांगरी माथाई",
+                        "शब्दांची शक्ती अमोघ आहे। चांगले शब्द जीवन बदलतात, वाईट शब्द नष्ट करतात। - कन्फ्यूशियस",
+                        "आत्मनिरीक्षण हे आत्मसुधारणेचे साधन आहे। जो रोज आत्मनिरीक्षण करतो तो सतत सुधारत जातो। - सुकरात",
+                        "जीवनात प्रत्येक संकट आपल्याला काहीतरी शिकवण्यासाठीच येतं. जेव्हा आपण त्या शिकवणीला समजतो, तेव्हा ते संकट एक आशीर्वाद ठरतं. म्हणून अडचणींना शत्रू नव्हे, तर गुरू समजा. - स्वामी विवेकानंद",
+                        "स्वतःच्या स्वप्नांवर विश्वास ठेवा, कारण जगात सगळं आधी अशक्य वाटतं. पण जो प्रयत्न थांबवत नाही, तोच शेवटी अशक्य गोष्टी शक्य करून दाखवतो. - छत्रपती शिवाजी महाराज",
+                        "कठीण प्रसंग येतो तेव्हा माणूस दोन गोष्टी करू शकतो — हार मानू शकतो किंवा स्वतःला पुन्हा उभं करू शकतो. ज्याने स्वतःला उभं केलं, तोच खरा विजेता ठरतो. - विनोबा भावे",
+                        "आपल्या जीवनाचं यश हे किती मिळवलं यात नसतं, तर किती गमावूनही आपण हसलो यात असतं. हरवलेलं परत मिळवता येतं, पण मनाची शांतता राखणं हेच खऱ्या अर्थाने यश आहे. - संत तुकाराम",
+                        "प्रत्येक दिवस ही नवी संधी असते. काल काय झालं ते महत्त्वाचं नाही, आज तुम्ही काय करता हे महत्त्वाचं आहे. कारण आजच उद्याचं यश ठरवतं. - महात्मा गांधी",
+                        "तुमचं विचार करण्याचं सामर्थ्य तुमचं भविष्य घडवतं. नकारात्मक विचार तुमचं जीवन नष्ट करतात, तर सकारात्मक विचार ते उंचावर नेतात. - ओशो",
+                        "जीवनात शांतता मिळवायची असेल तर इतरांना समजून घेण्याचा प्रयत्न करा. इतरांना बदलण्यापेक्षा स्वतःला बदलणं अधिक परिणामकारक ठरतं. - साने गुरुजी",
+                        "अपयश हा शेवट नसतो, तर ती पुढच्या यशाची पायरी असते. जो अपयशानंतरही प्रयत्न करत राहतो, त्यालाच जग यशस्वी म्हणतं. - ए. पी. जे. अब्दुल कलाम",
+                        "जो माणूस स्वतःशी प्रामाणिक राहतो, तोच खऱ्या अर्थाने इतरांशी प्रामाणिक राहू शकतो. प्रामाणिकपणा हीच खरी ताकद आहे. - विनोबा भावे",
+                        "मनुष्याच्या यशाचं मोजमाप त्याने किती वेळा जिंकले यावर नसतं, तर तो किती वेळा अपयशातून उभा राहिला यावर असतं. - स्वामी विवेकानंद",
+                        "कधी कधी जीवनात थांबणं आवश्यक असतं, कारण शांततेतच आपल्याला योग्य दिशा मिळते. धावपळीत आपण अनेक वेळा स्वतःला हरवतो. - ओशो",
+                        "जीवनात जे काही मिळतं, ते सहज मिळत नाही. प्रयत्न, संयम आणि श्रद्धा या तीन गोष्टी कोणत्याही यशाचं गमक आहेत. - साने गुरुजी",
+                        "जो इतरांच्या यशात आनंद मानतो, त्याचं स्वतःचं जीवनही आनंदी होतं. कारण खरा आनंद देण्यात असतो, घेण्यात नाही. - संत तुकाराम",
+                        "संकटं ही आपली परीक्षा नसून आपली क्षमता दाखवण्याची संधी असतात. त्यांना घाबरण्यापेक्षा त्यातून काहीतरी शिकण्याचा प्रयत्न करा. - ए. पी. जे. अब्दुल कलाम",
+                        "स्वतःला शोधायचं असेल तर एकांत आवश्यक आहे. कारण जगात गोंधळात आपण इतरांना ऐकतो, पण शांततेत स्वतःचा आवाज ऐकू येतो. - विनोबा भावे",
+                        "तुमचा भूतकाळ तुमचं भविष्य ठरवत नाही. प्रत्येक दिवस ही एक नवीन सुरुवात असते. जो कालच्या चुका विसरून पुढं जातो, तोच प्रगती करतो. - महात्मा गांधी",
+                        "जीवनात प्रत्येक अडथळा हा एक नवा अनुभव असतो. जर आपण त्याला सकारात्मकतेने स्वीकारलं, तर तो आपल्याला पुढच्या प्रवासासाठी अधिक मजबूत बनवतो. - ओशो",
+                        "कधी कधी जीवनात आपण हरवतो, पण त्या हरवण्यातच आपलं खरं अस्तित्व सापडतं. हरवणं ही शेवट नसून नव्या प्रवासाची सुरुवात असते. - साने गुरुजी",
+                        "जगात बदल पाहायचा असेल, तर तो स्वतःपासून सुरू करा. स्वतःचं आयुष्य सुंदर बनवलं की जग आपोआप सुंदर होतं. - महात्मा गांधी",
+                        "जो माणूस स्वतःच्या चुकांमधून शिकतो, तो इतरांपेक्षा जलद प्रगती करतो. कारण चुका हे अपयश नसतात, तर ज्ञानाचे पायऱ्या असतात. - स्वामी विवेकानंद",
+                        "तुम्ही ज्या गोष्टींचा विचार सतत करता, त्या तुमच्या जीवनात घडतात. म्हणून विचार नेहमी सकारात्मक ठेवा आणि मोठं स्वप्न बघा. - ओशो",
+                        "जीवनात खरा आनंद हा संपत्तीमध्ये नसतो, तर मन:शांतीत असतो. मन शांत असेल, तर दारिद्र्यातही समाधान मिळू शकतं. - साने गुरुजी",
+                        "जो माणूस संघर्ष टाळतो, तो कधीच आपली खरी ताकद जाणत नाही. कारण संघर्षाशिवाय यशाची ओळखच होत नाही. - विनोबा भावे",
+                        "कधी कधी आपल्याला जे हवं असतं ते मिळत नाही, कारण काहीतरी चांगलं आपल्या वाटेला येत असतं. विश्वावर विश्वास ठेवा. - ओशो",
+                        "जीवनाचा खरा अर्थ तोच जो इतरांच्या जीवनात बदल घडवतो. स्वतःसाठी जगणं सोपं आहे, पण इतरांसाठी जगणं महान आहे. - संत तुकाराम",
+                        "स्वप्न मोठं बघा, कारण लहान स्वप्नं माणसाच्या क्षमतेला कमी करतात. आणि मोठ्या स्वप्नांसाठी प्रयत्न करणं हीच खरी श्रद्धा आहे. - ए. पी. जे. अब्दुल कलाम",
+                        "आपल्या विचारांची गुणवत्ता आपलं भविष्य ठरवते. विचार उच्च ठेवा, कारण विचारच कर्माला दिशा देतात. - स्वामी विवेकानंद",
+                        "जो स्वतःवर नियंत्रण ठेवू शकतो, त्याला जगात काहीही हरवू शकत नाही. मन जिंकलं की सगळं जग आपोआप जिंकता येतं. - ओशो",
+                        "कठीण काळात जो माणूस हसतो, तोच खऱ्या अर्थाने धैर्यवान असतो. हसणं ही कमजोरी नव्हे, ती मनाची ताकद आहे. - साने गुरुजी",
+                        "जीवनात काहीही स्थायी नाही, म्हणून आनंदात नम्र राहा आणि दुःखात शांत राहा. दोन्ही काळ बदलतात. - विनोबा भावे",
+                        "मनुष्याला सगळं काही बाहेर सापडत नाही, कारण खरा खजिना त्याच्या मनात असतो. स्वतःला ओळखणं हेच सर्वात मोठं ज्ञान आहे. - ओशो",
+                        "जेव्हा तुम्ही स्वतःवर प्रेम करायला शिकता, तेव्हा जगही तुम्हावर प्रेम करायला लागतं. आत्मप्रेम म्हणजे स्वार्थ नव्हे, तर आत्मजागरूकता आहे. - साने गुरुजी",
+                        "तुमचं मन जेव्हा शांत असतं, तेव्हाच निर्णय योग्य घेतले जातात. म्हणून रागात कधीच निर्णय घेऊ नका. - महात्मा गांधी",
+                        "आपल्याला मिळणारा प्रत्येक अडथळा हा पुढच्या उंच शिखरासाठीची तयारी असतो. त्याला घाबरू नका, त्याचा सामना करा. - ए. पी. जे. अब्दुल कलाम",
+                        "जगात कोणीही परिपूर्ण नाही, पण जो स्वतःला सुधारण्याचा प्रयत्न करतो, तोच खरा महान असतो. - स्वामी विवेकानंद",
+                        "जीवनात खरा बदल तेव्हाच येतो, जेव्हा आपण स्वतःच्या सोयीच्या मर्यादेपलीकडे पाऊल टाकतो. - ओशो",
+                        "जो माणूस क्षमा करतो, तो स्वतःलाच मुक्त करतो. कारण द्वेष मनाला कैद करतो, आणि क्षमा त्याला मुक्त करते. - साने गुरुजी",
+                        "प्रत्येक दिवस काहीतरी नवीन शिकवतो, पण शिकण्यासाठी मन खुलं असावं लागतं. बंद मन कधीच प्रगती करत नाही. - विनोबा भावे",
+                        "यशाची गुरुकिल्ली म्हणजे सतत सुधारणा. छोट्या-छोट्या सुधारणा एक दिवस मोठं परिवर्तन घडवतात. - ए. पी. जे. अब्दुल कलाम",
+                        "तुमचं आयुष्य तुमच्या निवडींवर अवलंबून असतं. योग्य निवड केल्यास भविष्यात पश्चात्ताप करण्याची गरज उरत नाही. - ओशो",
+                        "जो स्वतःवर काम करतो, त्याला यश मिळायलाच लागतं. कारण मेहनत कधीच व्यर्थ जात नाही. - स्वामी विवेकानंद",
+                        "जीवनात जो माणूस कृतज्ञ राहतो, त्याचं जीवन आपोआप सुखी होतं. कारण कृतज्ञता हीच आनंदाची खरी गुरुकिल्ली आहे. - साने गुरुजी",
+                        "यशाकडे जाणारा मार्ग नेहमी सोपा नसतो, पण प्रत्येक पाऊल तुम्हाला पुढे नेत असतं. त्यामुळे थांबू नका. - विनोबा भावे",
+                        "कधी कधी हरवणं आवश्यक असतं, कारण हरवूनच आपण स्वतःला शोधतो. हरवण्यातही एक सौंदर्य असतं. - ओशो",
+                        "जीवनात जितकं देता, तितकंच मिळतं. पण देताना अपेक्षा ठेऊ नका, कारण निस्वार्थ देणं हेच खऱ्या आनंदाचं रहस्य आहे. - संत तुकाराम",
+                        "जो माणूस आपल्या कृतीत सातत्य ठेवतो, तोच शेवटी यशस्वी ठरतो. कारण सातत्य म्हणजेच यशाचं दुसरं नाव आहे. - ए. पी. जे. अब्दुल कलाम",
+                        "जीवन हे आरशासारखं असतं — जसं तुम्ही हसाल, तसं तेही परत हसेल. म्हणून नेहमी सकारात्मक राहा. - ओशो",
+                        "जगात काहीही अशक्य नाही, फक्त प्रयत्न आणि श्रद्धा लागते. जिथे विश्वास आहे, तिथे मार्गही सापडतो. - स्वामी विवेकानंद"
+                        
+                    ]
+                },
+                'naitik': {
+                    title: 'नैतिक मूल्य',
+                    subtitle: 'जीवनाचे आदर्श',
+                    icon: '⚖️',
+                    items: [
+                        "सत्य बोलणे हे सर्वात मोठं गुण आहे. - संत तुकाराम",
+                        "प्रामाणिकपणा हीच खरी संपत्ती आहे. - महात्मा गांधी",
+                        "इतरांना मदत करणे हे मानवतेचं कर्तव्य आहे. - विनोबा भावे",
+                        "नम्रता माणसाला महान बनवते. - साने गुरुजी",
+                        "वेळेचं महत्त्व ओळखा. - संत ज्ञानेश्वर",
+                        "शिस्त ही यशाची गुरुकिल्ली आहे. - स्वामी विवेकानंद",
+                        "मोठ्यांचा आदर करा, लहानांवर प्रेम करा. - साने गुरुजी",
+                        "दयाळूपणा हीच खरी ताकद आहे. - महात्मा गांधी",
+                        "स्वच्छता ही देवत्व आहे. - संत तुकाराम",
+                        "क्षमाशीलता हे श्रेष्ठ गुण आहे. - विनोबा भावे",
+                        "इतरांशी प्रेमाने वागा. - साने गुरुजी",
+                        "कष्टाशिवाय यश मिळत नाही. - स्वामी विवेकानंद",
+                        "चांगले विचार चांगले कर्म घडवतात. - ओशो",
+                        "आपली वाणी गोड ठेवा. - संत ज्ञानेश्वर",
+                        "इतरांच्या भावनांचा आदर करा. - साने गुरुजी",
+                        "प्रत्येकाशी समानतेने वागा. - महात्मा गांधी",
+                        "निसर्गाचे रक्षण करा. - विनोबा भावे",
+                        "अहंकार माणसाचा नाश करतो. - संत तुकाराम",
+                        "दुसऱ्याचं मन दुखवू नका. - साने गुरुजी",
+                        "आपलं कर्तव्य प्रामाणिकपणे करा. - स्वामी विवेकानंद",
+                        "वडिलधाऱ्यांचं ऐका आणि आदर करा. - साने गुरुजी",
+                        "अधर्मावर सत्याचा विजय होतो. - महाभारत",
+                        "जिथे प्रेम आहे तिथे देव आहे. - संत तुकाराम",
+                        "चांगलं बोलणं म्हणजे अर्धं कर्म. - साने गुरुजी",
+                        "स्वतःवर विश्वास ठेवा. - ए. पी. जे. अब्दुल कलाम",
+                        "प्रत्येक दिवस चांगला विचार करा. - विनोबा भावे",
+                        "इतरांच्या आनंदात आनंद शोधा. - संत ज्ञानेश्वर",
+                        "खोटं बोलणं ही आत्म्याची कमजोरी आहे. - साने गुरुजी",
+                        "प्रत्येकाला समान सन्मान द्या. - महात्मा गांधी",
+                        "दुसऱ्यांचं भलं करणं म्हणजे स्वतःचं भलं करणं. - ओशो",
+                        "अडचणीतही चांगलं वागा. - साने गुरुजी",
+                        "पैशापेक्षा माणुसकी महत्त्वाची आहे. - विनोबा भावे",
+                        "चांगल्या मित्रांची संगत ठेवा. - संत तुकाराम",
+                        "प्रत्येक काम मनापासून करा. - स्वामी विवेकानंद",
+                        "वाईट विचारांना दूर ठेवा. - साने गुरुजी",
+                        "संकटात शांत राहा. - महात्मा गांधी",
+                        "आपली जबाबदारी टाळू नका. - विनोबा भावे",
+                        "इतरांचा विश्वास जिंका. - साने गुरुजी",
+                        "नेहमी सत्याच्या मार्गावर चला. - संत तुकाराम",
+                        "ज्येष्ठांचा आशीर्वाद घ्या. - साने गुरुजी",
+                        "मुलांवर संस्कार करा. - विनोबा भावे",
+                        "वाईट काम टाळा, चांगलं करा. - महात्मा गांधी",
+                        "कुणालाही कमी समजू नका. - साने गुरुजी",
+                        "वचन पाळणं हे चांगल्या व्यक्तीचं लक्षण आहे. - स्वामी विवेकानंद",
+                        "सहनशीलता ठेवा. - साने गुरुजी",
+                        "आभार मानणं विसरू नका. - संत तुकाराम",
+                        "सर्व धर्मांचा आदर करा. - महात्मा गांधी",
+                        "स्वतः चांगलं वागा आणि इतरांना शिकवा. - साने गुरुजी",
+                        "प्रत्येक गोष्ट प्रेमाने करा. - विनोबा भावे",
+                        "मनात नेहमी सकारात्मक विचार ठेवा. - ए. पी. जे. अब्दुल कलाम"
+                    ]
+                },
+                'balkahani': {
+                    title: 'वचनामृत',
+                    subtitle: 'खोल विचार',
+                    icon: '📿',
+                    items: [
+                       "देव म्हणजे कोणीतरी दूर बसलेला नाही; तो आपल्या प्रत्येक श्वासात, विचारात आणि कृतीत आहे. जेव्हा आपण प्रत्येक क्षणी प्रेमाने जगतो, तेव्हाच आपण देवाला अनुभवतो. भक्ती म्हणजे विनंती नाही, तर एक अनंत नाते आहे. - संत तुकाराम",
+                       "जीवन हे केवळ सुख-दुःखाचा प्रवास नाही, तर आत्म्याचा विकास आहे. प्रत्येक वेदना, प्रत्येक आनंद हे तुमचं काहीतरी शिकवण्यासाठीच येतं. जो हे समजतो, तो प्रत्येक क्षणाला वंदन करतो. - संत ज्ञानेश्वर",
+                       "आपल्या मनात जेव्हा नम्रता, करुणा आणि क्षमा या गुणांचा वास होतो, तेव्हा देव स्वतः त्या मनात स्थिरावतो. अहंकार, मत्सर आणि द्वेष जिथे असतो, तिथे ईश्वर राहू शकत नाही. मन पवित्र ठेवा, देव तुमचं घर होईल. - संत नामदेव",
+                       "जेव्हा माणूस स्वतःच्या अंतरात्म्याशी प्रामाणिक राहतो, तेव्हा त्याला बाह्य जगाचं महत्त्व उरत नाही. देवाची कृपा ही नेहमी सत्याच्या मार्गावर चालणाऱ्यांसोबत असते. सत्य कधी हरत नाही, फक्त थोडा वेळ लागतो. - संत एकनाथ",
+                       "मानवाला सर्वात मोठं देणं म्हणजे 'विचार करण्याची शक्ती'. जेव्हा विचार पवित्र आणि सकारात्मक असतात, तेव्हा संपूर्ण जीवन तेजस्वी बनतं. विचार बदलले की नियती बदलते, म्हणून विचारांवर पहारा ठेवा. - स्वामी विवेकानंद",
+                       "जीवनातील संकटे आपल्याला तोडण्यासाठी येत नाहीत, ती आपल्याला घडवण्यासाठी येतात. ज्याने संकटांत हसणं शिकलं, तो कधीच हरत नाही. देव परीक्षा घेतो, पण अपयश देत नाही. - संत रामदास",
+                       "प्रेम हीच खरी उपासना आहे. देवाला फूल, नारळ, दीपाची गरज नाही — त्याला फक्त स्वच्छ मन आणि निरपेक्ष प्रेम हवं असतं. ज्या ठिकाणी प्रेम आहे, तिथेच देव आहे. - संत तुकाराम",
+                       "मनुष्याने आपलं आयुष्य देवासाठी नाही, तर देवाला अनुभवण्यासाठी जगावं. कर्म करत राहा, पण फलाची अपेक्षा नका करू. प्रत्येक कृतीमध्ये ईश्वर आहे, फक्त त्याला पाहण्याचं डोळं उघडावं लागतं. - भगवान श्रीकृष्ण",
+                       "आपल्या मनात जेव्हा शांती असते, तेव्हा बाहेरचा गोंधळ आपल्याला स्पर्श करू शकत नाही. शांती बाहेरून मिळत नाही, ती आतून निर्माण करावी लागते. शांत मन हेच देवाचं घर आहे. - भगवान बुद्ध",
+                       "जीवनात प्रत्येक क्षण देवाची भेट आहे. काही क्षण आनंदाचे, काही दुःखाचे — पण दोन्ही देवाच्या कृपेने आलेले आहेत. जो सर्व क्षणांचा स्वीकार करतो, तोच खरा भक्त असतो. - संत ज्ञानेश्वर",
+                       "आपण जग बदलू इच्छितो, पण प्रथम स्वतःला बदलायला तयार नसतो. जग बदलण्यासाठी एकच मार्ग आहे — स्वतःत परिवर्तन घडवणं. जेव्हा तू सुधारतोस, तेव्हा जगही तुझ्याकडे पाहून बदलतं. - संत तुकाराम",
+                       "आयुष्याची खरी सुंदरता बाहेर नसते, ती आपल्या मनात असते. जेव्हा मनात प्रेम, करुणा आणि समाधान असतं, तेव्हा जग आपोआप सुंदर वाटतं. बाह्य बदल नाही, अंतर्गत शांतीच खरा आनंद आहे. - संत नामदेव",
+                       "कर्म करणे हेच पूजा आहे. देवाला नमस्कार करण्यापेक्षा एखाद्याला मदत करणे हे अधिक पवित्र आहे. तुमची कृतीच तुमचं भजन आहे. - संत एकनाथ",
+                       "मनुष्याने कधीही स्वतःला कमी समजू नये. देवाने प्रत्येकात एक अद्वितीय शक्ती दिली आहे. ती ओळखा, स्वीकारा आणि वापरा. तुम्ही ज्या दिवशी स्वतःवर विश्वास ठेवाल, त्या दिवशी देवही तुमच्यासोबत असेल. - स्वामी विवेकानंद",
+                       "जीवनात संयम हेच सर्वात मोठं शस्त्र आहे. राग, लोभ आणि मत्सर हे आत्म्याचे शत्रू आहेत. जो स्वतःवर नियंत्रण ठेवतो, तोच खरा विजेता आहे. - संत रामदास",
+                       "जीवनातील प्रत्येक गोष्ट योग्य वेळी घडते. देव कधी उशीर करत नाही, तो फक्त योग्य क्षणाची वाट पाहत असतो. त्याच्या वेळेवर श्रद्धा ठेवा. - संत तुकाराम",
+                       "जेव्हा माणूस सर्व प्राण्यांमध्ये देव पाहतो, तेव्हा त्याचं हृदय करुणेने भरून जातं. हीच खरी भक्ती, हीच खरी प्रार्थना आहे. - संत नामदेव",
+                       "ज्ञान तेव्हा खऱ्या अर्थाने उपयोगी ठरतं, जेव्हा ते मनात उतरून कृतीत प्रकटतं. फक्त वाचून नव्हे, तर जगून शिकणं हेच खरं शिक्षण आहे. - संत ज्ञानेश्वर",
+                       "देवाकडे मागायचं नसेल, तर फक्त धन्यवाद द्या. कारण प्रत्येक श्वास, प्रत्येक क्षण हीसुद्धा कृपाच आहे. - स्वामी विवेकानंद",
+                       "आयुष्याचा अर्थ शोधायचा असेल, तर इतरांच्या जीवनात प्रकाश आणा. ज्या क्षणी तू कोणाचं हसू बनतोस, त्या क्षणी तू देवाच्या जवळ जातोस. - संत तुकाराम",
+                       "मनुष्याची खरी ओळख त्याच्या वागण्यात असते, बोलण्यात नाही. मधुर शब्दांपेक्षा कोमल हृदय अधिक मौल्यवान असतं. - संत नामदेव",
+                       "जो देवावर प्रेम करतो, तो प्रत्येकात देव पाहतो. आणि जो प्रत्येकावर प्रेम करतो, त्याला देव दिसतो. - संत एकनाथ",
+                       "भक्ती म्हणजे देवाची उपासना नव्हे, तर देवत्वाचं जीवन जगणं आहे. भक्ती तेव्हाच खरी होते, जेव्हा ती कृतीत उतरते. - संत तुकाराम"
+                    ]
+                },
+                'ganit': {
+                    title: 'सामान्य ज्ञान',
+                    subtitle: 'रोचक सामान्य ज्ञान',
+                    icon: '🧠',
+                    items: [
+                         "आपल्या मेंदूचा एक भाग झोपेत असतानाही कार्यरत असतो. म्हणूनच आपण स्वप्नं पाहतो. झोपेच्या दरम्यान मेंदू त्या दिवशीच्या आठवणी, भावना आणि विचारांची प्रक्रिया करतो, त्यामुळे सकाळी आपण हलकं आणि ताजेतवाने वाटतं. वैज्ञानिक दृष्ट्या ही प्रक्रिया आपल्या शिकण्याच्या आणि स्मरणशक्तीच्या विकासासाठी अत्यंत आवश्यक आहे.",
+                         "मानवाच्या हृदयाचे दर मिनिटाला सरासरी 72 वेळा ठोके होतात. पण जेव्हा आपण उत्साहित, घाबरलेले किंवा प्रेमात असतो तेव्हा हृदयाचे ठोके अचानक वाढतात. हे आपल्या शरीरातील 'adrenaline' या हार्मोनमुळे घडतं, जो मेंदू आणि हृदय यांच्यातील तात्काळ प्रतिसाद निर्माण करतो.",
+                         "आपल्या पृथ्वीवर अंदाजे 70% पाणी आहे, पण त्यापैकी फक्त 1% पाणीच पिण्यायोग्य आहे. बाकीचं पाणी समुद्रात, बर्फात किंवा खारट स्वरूपात आहे. म्हणून प्रत्येक थेंबाचं जतन करणे ही केवळ जबाबदारी नाही, तर पृथ्वीच्या भविष्यासाठी गरज आहे.",
+                         "आपल्या सूर्यापासून पृथ्वीपर्यंत प्रकाशाला पोहोचायला फक्त 8 मिनिटे 20 सेकंद लागतात. म्हणजेच आपण सूर्याला पाहत असताना तो प्रत्यक्षात 8 मिनिटांपूर्वीचा सूर्य पाहत असतो. हे विश्वातील प्रकाशाच्या वेगाचं अप्रतिम उदाहरण आहे.",
+                         "आपल्या शरीरात असलेलं DNA इतकं लांब आहे की जर ते सरळ रेषेत जोडले, तर ते पृथ्वीपासून सूर्यापर्यंत आणि पुन्हा परत असा प्रवास 600 वेळा करू शकेल! प्रत्येक पेशीत असलेली ही माहिती आपल्याला आपण कोण आहोत हे ठरवते.",
+                         "भारतामध्ये 'शून्य' या अंकाचा शोध लावण्यात आला होता. प्राचीन भारतीय गणितज्ञांनी जगाला केवळ अंक नव्हे, तर गणिताची दिशा बदलून दिली. आज संपूर्ण जग ज्यावर चालतं – संगणकापासून रोबोटपर्यंत – त्याचा पाया ‘0’ आणि ‘1’ या दोन अंकांवरच आहे.",
+                         "दररोज पृथ्वीवर सुमारे ८ दशलक्ष विजांचे झटके पडतात. म्हणजे प्रत्येक सेकंदाला शेकडो ठिकाणी वीज पडत असते. एका विजेच्या झटक्यात इतकी ऊर्जा असते की ती जवळजवळ १,००,००० बल्ब एकाच वेळी पेटवू शकते.",
+                         "आपल्या शरीरातील हाडे स्टीलपेक्षा मजबूत असतात, पण वजनाने खूप हलकी असतात. मानवी हाडांची रचना अशी आहे की ती लवचिक आणि टिकाऊ दोन्ही आहेत — म्हणूनच आपण धावताना, उड्या मारताना किंवा पडताना आपले हाडे बहुतेक वेळा तुटत नाहीत.",
+                         "माणूस जन्मतः हसणं आणि रडणं शिकून येतो. पण खोटं बोलणं, रागावणं किंवा मत्सर करणं हे त्याला समाजाकडून शिकावं लागतं. म्हणजेच आपलं वर्तन ही निसर्गाची नव्हे, तर अनुभवांची देणगी आहे.",
+                         "समुद्रातील सर्वात खोल ठिकाण म्हणजे 'मॅरियाना ट्रेंच'. ती इतकी खोल आहे की त्यात माउंट एव्हरेस्ट पर्वत टाकला तरी त्याचा शिखर भागसुद्धा वर येणार नाही. तिथे दाब इतका जास्त असतो की लोखंडासुद्धा चिरडून जाते.",
+                         "आपल्या मेंदूला वेदना जाणवत नाहीत! म्हणजे शस्त्रक्रियेदरम्यान डॉक्टर मेंदूवर काम करू शकतात आणि रुग्ण जागा राहू शकतो. मेंदू वेदनांचे सिग्नल पाठवतो, पण स्वतःला ते सिग्नल मिळत नाहीत.",
+                         "भारतामध्ये रेल्वेची सुरुवात 1853 साली झाली आणि आज ती जगातील चौथ्या क्रमांकाची सर्वात मोठी रेल्वे व्यवस्था आहे. दररोज लाखो लोकांना जोडणारी ही रेल्वे म्हणजे फक्त प्रवास नाही, तर भारताचं धडकतं हृदय आहे.",
+                         "आपल्या जीभेवर अंदाजे 10,000 स्वादग्रंथी (taste buds) असतात. त्या प्रत्येक 10 दिवसांनी नवीन बनतात. म्हणजेच आपण खाण्याचा आनंद घेतो कारण आपली जीभ दर काही दिवसांनी ताजी होते!",
+                         "चंद्र पृथ्वीपासून दरवर्षी सुमारे 3.8 सेंटीमीटर दूर जात आहे. म्हणजे लाखो वर्षांनंतर चंद्राचा प्रभाव पृथ्वीवर कमी होईल, आणि समुद्राच्या भरती-ओहोटीच्या पद्धतीत मोठा बदल होईल.",
+                         "डॉल्फिन्स एकमेकांना नावाने ओळखतात. प्रत्येक डॉल्फिनकडे तिचं स्वतःचं खास आवाजाचं नाव असतं, आणि त्या त्या आवाजाने एकमेकींना हाक मारतात. म्हणजे माणसांप्रमाणेच त्यांच्याही समाजात संवादाचं सुंदर रूप आहे.",
+                         "आपण दररोज जेव्हा श्वास घेतो, तेव्हा सुमारे 11,000 लिटर हवा आपल्या शरीरात जाते. त्या हवेतला ऑक्सिजन आपल्या रक्ताद्वारे प्रत्येक पेशीपर्यंत पोहोचतो आणि आपल्याला जिवंत ठेवतो. त्यामुळे श्वास म्हणजेच जीवन.",
+                         "भारत हा जगातील एकमेव देश आहे ज्याने सूर्याला उद्देशून अंतराळ मोहिम पाठवली आहे – आदित्य L1. हे दाखवते की भारताची विज्ञान आणि अंतराळक्षेत्रातली प्रगती किती वेगाने होत आहे.",
+                         "प्रत्येक बोटाचा ठसा (fingerprint) वेगळा असतो, पण तुला माहिती आहे का – प्रत्येक व्यक्तीचा जिभेचा ठसाही वेगळाच असतो! म्हणून भविष्यकाळात जिभेचा ठसा ओळख पटवण्यासाठी वापरला जाऊ शकतो.",
+                         "आपल्या डोळ्यांमधील पाणी (tears) तीन प्रकारचं असतं – भावनिक, परावर्तित आणि स्नेहनासाठी. प्रत्येकाचं रासायनिक स्वरूप वेगळं असतं. म्हणजे आपल्या अश्रूंमध्ये सुद्धा भावना दडलेल्या असतात.",
+                         "पक्षी स्थलांतर करताना हजारो किलोमीटर प्रवास करतात, आणि तरीही परत त्याच जागी येतात. त्यांचं नैसर्गिक नेव्हिगेशन इतकं अचूक असतं की वैज्ञानिक सुद्धा त्याचं पूर्ण रहस्य अजून उलगडू शकले नाहीत."
+                    ]
+                },
+                'boudhik': {
+                    title: 'बोध कथा',
+                    subtitle: 'नवीन काही शिका',
+                    icon: '📖',
+                    items: [
+                        "एका गावात एक गरीब पण मेहनती शेतकरी राहात होता. रोज तो सकाळी लवकर उठून शेतात काम करायचा. त्याचे तीन मुलगे मात्र आळशी होते. ते म्हणायचे, 'बाप काम करतोय ना, आपल्याला कशाला त्रास?' शेतकरी वृद्ध झाला, आणि शेवटच्या काळात त्याने आपल्या मुलांना बोलावलं. तो म्हणाला, 'माझ्या शेतात एक खजिना गाडलेला आहे, तो शोधा.' बाप गेल्यानंतर मुलांनी सगळं शेत खोदून काढलं, पण काही खजिना मिळाला नाही. निराश होऊन त्यांनी तेच शेत पेरलं. काही दिवसांनी ते शेत सोन्यासारखं धान्य देऊ लागलं. तेव्हा त्यांना लक्षात आलं की खरा खजिना म्हणजे त्यांच्या मेहनतीचं फळ होतं. - तात्पर्य: मेहनतच खरा खजिना आहे. कोणतीही गोष्ट प्रयत्नाशिवाय मिळत नाही.",
+                        "एका विद्वान गुरूला त्याचा शिष्य म्हणाला, 'गुरुजी, मला सुखी कसं होता येईल?' गुरूंनी त्याला एका पाण्याने भरलेल्या वाटीमध्ये एक चमचा मीठ टाकायला सांगितलं आणि पाणी प्यायला सांगितलं. शिष्य म्हणाला, 'हे पाणी खूप खारट आहे!' मग गुरूंनी त्याला त्या मीठाच्या चमच्याला तलावात टाकायला सांगितलं आणि त्या तलावाचं पाणी प्यायला सांगितलं. शिष्य म्हणाला, 'हे पाणी गोड आहे!' गुरूंनी हसून सांगितलं, 'जीवनात दुःख हे मीठासारखं असतं, पण तुझं मन तलावासारखं मोठं झालं तर ते दुःख तुला जाणवत नाही.' - तात्पर्य: मनाचा विस्तार जितका मोठा, तितकं दुःख लहान वाटतं.",
+                        "एका गावात दोन मित्र राहत होते. एकाला नेहमी तक्रार करायची सवय होती आणि दुसरा प्रत्येक गोष्टीत आनंद शोधायचा. एक दिवस दोघंही जंगलात गेले असता पावसात अडकले. पहिला म्हणाला, 'काय नशीब खराब आहे!' तर दुसरा म्हणाला, 'वा, निसर्ग आपल्याला मोफत स्नान देतोय!' काही दिवसांनी दोघांनी गावात एकाच वेळी शेती सुरू केली. तक्रार करणाऱ्याचं पीक वाईट आलं कारण तो नेहमी नकारात्मक होता, तर दुसऱ्याचं उत्तम आलं कारण त्याने सकारात्मक दृष्टिकोन ठेवला. - तात्पर्य: विचार जसे, तसंच जीवन होतं.",
+                        "एका संताकडे एक तरुण आला आणि म्हणाला, 'माझं मन खूप अस्थिर आहे, काही केलं तरी शांत बसत नाही.' संताने त्याला एक ग्लास दिला आणि त्यात थोडं पाणी आणि थोडं वाळू टाकलं. मग म्हणाले, 'हे नीट बघ.' तरुणाने पाहिलं की वाळू सगळीकडे पसरली आहे. संत म्हणाले, 'आता थांब, काही वेळ शांत राहा.' काही वेळानंतर वाळू तळाशी गेली आणि पाणी स्वच्छ दिसायला लागलं. संत म्हणाले, 'जेव्हा तू मन शांत ठेवतोस, तेव्हा जीवन स्पष्ट दिसतं.' - तात्पर्य: शांतता हीच स्पष्टतेची गुरुकिल्ली आहे.",
+                        "एक राजा आपल्या दरबारात एक स्पर्धा ठेवतो — 'जो सर्वात सुंदर चित्र रंगवेल त्याला सोनं देईन.' अनेक चित्रकार आले. एका चित्रकाराने सुंदर निसर्गाचं चित्र काढलं, तर दुसऱ्याने युद्धाचं. पण एका साध्या चित्रकाराने एक साधं चित्र काढलं — एक छोटे झाड, पावसाचे थेंब आणि एका पानावर बसलेला पक्षी. राजाने त्यालाच विजेता ठरवलं. कारण त्या चित्रात शांती आणि जीवनाचा समतोल दिसत होता. - तात्पर्य: सौंदर्य हे नेहमी साधेपणात असतं.",
+                        "एका गुरु आणि शिष्य राहत होते. एक दिवस गुरु म्हणाले, 'बाळा, या मातीच्या ढिगाऱ्यात सोनं आहे.' शिष्याने दिवस-रात्र मेहनत करून माती चाळली पण काहीच सापडलं नाही. थकून तो म्हणाला, 'गुरुजी, काही सोनं नाही!' गुरु म्हणाले, 'बघ, तुझं अंग बळकट झालंय, मन एकाग्र झालंय, आणि तू कामाची किंमत ओळखलीस — हेच खरं सोनं आहे.' - तात्पर्य: प्रयत्नाच्या प्रक्रियेतच खरा विकास दडलेला असतो.",
+                        "एका मुलाला नेहमी आपल्या आईवडिलांवर राग यायचा, कारण ते त्याला सर्वत्र मर्यादा घालत. एक दिवस तो घर सोडून गेला. काही दिवसांनी त्याला जाणवलं की बाहेरचं जग इतकं सोपं नाही. भुकेला, तहानेला, थकलेला तो परत घरी आला. आईने काहीही विचारलं नाही, फक्त त्याला मिठी मारली. त्याच वेळी त्याला उमगलं की प्रेम नेहमी शब्दात नाही, तर कृतीत असतं. - तात्पर्य: आईवडिलांचं प्रेम हे नि:स्वार्थ आणि सर्वात शुद्ध असतं.",
+                        "एका वृद्ध साधूने आपल्या शिष्याला सांगितलं, 'जर तू जीवनात यशस्वी व्हायचं ठरवलंस, तर स्वतःला रोज एक प्रश्न विचार — आज मी कोणती चांगली कृती केली?' शिष्याने तो सवय लावली. दिवसेंदिवस त्याने लहान चांगल्या गोष्टी करायला सुरुवात केली — एखाद्याला मदत करणं, झाडाला पाणी घालणं, प्रामाणिक राहणं. काही वर्षांनी तो गावातील सगळ्यांच्या प्रेमाचा केंद्रबिंदू झाला. - तात्पर्य: दररोजची एक चांगली कृतीच आत्मिक प्रगतीची पायरी असते.",
+                        "एका गावात दोन व्यापारी राहत होते. एक नेहमी प्रामाणिकपणे व्यापार करत असे, तर दुसरा फसवणूक करत असे. काळानुसार पहिला व्यापारी लोकांचा विश्वास जिंकला आणि त्याचा व्यवसाय वाढला. दुसऱ्याचा व्यवहार तात्पुरता चालला, पण शेवटी लोकांनी त्याच्यावर विश्वास ठेवणं सोडलं. - तात्पर्य: प्रामाणिकपणा हा दिसायला साधा, पण टिकाऊ संपत्ती असतो.",
+                        "एक पक्षी रोज आपल्या पिलांसाठी अन्न शोधायला दूर जात असे. एका दिवशी वादळ आलं आणि झाडाचं घरटं तुटलं. सगळं उध्वस्त झालं, पण पक्षी परत आला आणि पुन्हा घरटं बांधायला सुरुवात केली. कोणीतरी विचारलं, 'इतकं नुकसान झालं, तरी तू हार मानली नाहीस?' पक्षी म्हणाला, 'मी उडू शकतो, माझं मन अजून जिवंत आहे — घर पुन्हा होईल.' - तात्पर्य: आशा संपली की सगळं संपतं; पण जो आशावादी असतो, त्याच्यासाठी प्रत्येक पडणं हे नव्या उंचीचं कारण असतं."
+                    ]
+                },
+                'rashtriya': {
+                    title: 'पाढे',
+                    subtitle: '१ ते ३१ पाढे',
+                    icon: '🔢',
+                    items: generateMultiplicationTables(1, 31)
+                }
+            };
+
+            // Utility Functions
+            const utils = {
+                generateId: () => `${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+                
+                formatDate: (date = new Date()) => {
+                    const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+                    return date.toLocaleDateString('mr-IN', options);
+                },
+                
+                formatTime: (date = new Date()) => {
+                    return date.toLocaleTimeString('mr-IN', { hour: '2-digit', minute: '2-digit' });
+                },
+                
+                debounce: (func, wait) => {
+                    let timeout;
+                    return function executedFunction(...args) {
+                        const later = () => {
+                            clearTimeout(timeout);
+                            func(...args);
+                        };
+                        clearTimeout(timeout);
+                        timeout = setTimeout(later, wait);
+                    };
+                },
+                
+                throttle: (func, limit) => {
+                    let inThrottle;
+                    return function(...args) {
+                        if (!inThrottle) {
+                            func.apply(this, args);
+                            inThrottle = true;
+                            setTimeout(() => inThrottle = false, limit);
+                        }
+                    };
+                },
+                
+                sanitizeHTML: (str) => {
+                    const temp = document.createElement('div');
+                    temp.textContent = str;
+                    return temp.innerHTML;
+                },
+                
+                copyToClipboard: async (text) => {
+                    try {
+                        await navigator.clipboard.writeText(text);
+                        return true;
+                    } catch (err) {
+                        // Fallback method
+                        const textArea = document.createElement('textarea');
+                        textArea.value = text;
+                        textArea.style.position = 'fixed';
+                        textArea.style.left = '-999999px';
+                        document.body.appendChild(textArea);
+                        textArea.focus();
+                        textArea.select();
+                        try {
+                            document.execCommand('copy');
+                            document.body.removeChild(textArea);
+                            return true;
+                        } catch (err) {
+                            document.body.removeChild(textArea);
+                            return false;
+                        }
+                    }
+                }
+            };
+
+            // Generate Multiplication Tables
+            function generateMultiplicationTables(start, end) {
+                const tables = [];
+                for (let i = start; i <= end; i++) {
+                    const lines = [];
+                    for (let j = 1; j <= 10; j++) {
+                        lines.push(`${i} × ${j} = ${i * j}`);
+                    }
+                    tables.push(`<div><strong>${i} चा पाढा</strong><br>${lines.join('<br>')}</div>`);
+                }
+                return tables;
+            }
+
+            // DOM Management
+            const dom = {
+                showToast: (message, type = 'info', duration = 3000) => {
+                    const toast = document.getElementById('toast');
+                    toast.textContent = message;
+                    toast.className = `toast show toast-${type}`;
+                    setTimeout(() => {
+                        toast.classList.remove('show');
+                    }, duration);
+                },
+                
+                updateDateTime: () => {
+                    const dateEl = document.getElementById('current-date');
+                    const timeEl = document.getElementById('current-time');
+                    if (dateEl) dateEl.textContent = utils.formatDate();
+                    if (timeEl) timeEl.textContent = utils.formatTime();
+                },
+                
+                updateSelectionCount: () => {
+                    const countEl = document.getElementById('selection-count');
+                    const previewBtn = document.getElementById('preview-btn');
+                    const autoBtn = document.getElementById('auto-paripath-btn');
+                    
+                    const count = state.selectedItems.size;
+                    if (countEl) countEl.textContent = count;
+                    
+                    if (count > 0) {
+                        previewBtn.style.display = 'inline-flex';
+                        autoBtn.style.display = 'none';
+                    } else {
+                        previewBtn.style.display = 'none';
+                        autoBtn.style.display = 'inline-flex';
+                    }
+                },
+                
+                createSectionTabs: () => {
+                    const container = document.getElementById('section-tabs');
+                    container.innerHTML = '';
+                    
+                    Object.entries(sectionsData).forEach(([id, section]) => {
+                        const tab = document.createElement('button');
+                        tab.className = 'nav-tab';
+                        tab.setAttribute('role', 'tab');
+                        tab.setAttribute('aria-selected', id === state.currentSection);
+                        tab.innerHTML = `${section.icon} ${section.title}`;
+                        
+                        if (id === state.currentSection) {
+                            tab.classList.add('active');
+                        }
+                        
+                        // Check if section has selected items
+                        let hasSelected = false;
+                        state.selectedItems.forEach((value, key) => {
+                            if (key.startsWith(id)) hasSelected = true;
+                        });
+                        
+                        if (hasSelected) {
+                            const badge = document.createElement('span');
+                            badge.className = 'nav-tab-badge';
+                            badge.textContent = '✓';
+                            tab.appendChild(badge);
+                        }
+                        
+                        tab.addEventListener('click', () => app.showSection(id));
+                        container.appendChild(tab);
+                    });
+                },
+                
+                renderSection: (sectionId) => {
+                    const container = document.getElementById('content-area');
+                    const section = sectionsData[sectionId];
+                    
+                    if (!section) return;
+                    
+                    const presenterValue = state.sectionPresenters[sectionId] || '';
+                    
+                    container.innerHTML = `
+                        <div class="section-content">
+                            <div class="input-group">
+                                <label class="input-label" for="presenter-${sectionId}">
+                                    सादरकर्त्याचे नाव (पर्यायी)
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="presenter-${sectionId}" 
+                                    class="input-field"
+                                    placeholder="विद्यार्थी/शिक्षकाचे नाव"
+                                    value="${presenterValue}"
+                                    onchange="ParipathApp.setPresenter('${sectionId}', this.value)"
+                                >
+                            </div>
+                            <div class="content-grid" id="section-grid">
+                                ${section.items.map((item, index) => {
+                                    const itemId = `${sectionId}-${index}`;
+                                    const isSelected = state.selectedItems.has(itemId);
+                                    
+                                    return `
+                                        <div class="content-card ${isSelected ? 'selected' : ''}" 
+                                             data-item-id="${itemId}"
+                                             role="checkbox"
+                                             aria-checked="${isSelected}"
+                                             tabindex="0">
+                                            <div class="card-checkbox"></div>
+                                            <div class="card-text">${item}</div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Add event listeners
+                    container.querySelectorAll('.content-card').forEach(card => {
+                        card.addEventListener('click', () => {
+                            const itemId = card.dataset.itemId;
+                            app.toggleSelection(itemId);
+                        });
+                        
+                        card.addEventListener('keypress', (e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                const itemId = card.dataset.itemId;
+                                app.toggleSelection(itemId);
+                            }
+                        });
+                    });
+                }
+            };
+
+            // Storage Management
+            const storage = {
+                save: () => {
+                    try {
+                        const stateData = {
+                            selectedItems: Array.from(state.selectedItems.entries()),
+                            sectionPresenters: state.sectionPresenters,
+                            currentSection: state.currentSection,
+                            timestamp: Date.now()
+                        };
+                        localStorage.setItem(config.storageKey, JSON.stringify(stateData));
+                        return true;
+                    } catch (error) {
+                        console.error('Failed to save state:', error);
+                        return false;
+                    }
+                },
+                
+                load: () => {
+                    try {
+                        const data = localStorage.getItem(config.storageKey);
+                        if (!data) return false;
+                        
+                        const stateData = JSON.parse(data);
+                        state.selectedItems = new Map(stateData.selectedItems);
+                        state.sectionPresenters = stateData.sectionPresenters || {};
+                        state.currentSection = stateData.currentSection || 'suvichar';
+                        return true;
+                    } catch (error) {
+                        console.error('Failed to load state:', error);
+                        return false;
+                    }
+                },
+                
+                getSavedList: () => {
+                    try {
+                        const data = localStorage.getItem(config.savedListKey);
+                        return data ? JSON.parse(data) : [];
+                    } catch {
+                        return [];
+                    }
+                },
+                
+                saveToList: (name) => {
+                    const list = storage.getSavedList();
+                    const newItem = {
+                        id: utils.generateId(),
+                        name: name || utils.formatDate(),
+                        date: Date.now(),
+                        selectedItems: Array.from(state.selectedItems.entries()),
+                        sectionPresenters: { ...state.sectionPresenters }
+                    };
+                    
+                    list.unshift(newItem);
+                    
+                    // Keep only recent items
+                    if (list.length > config.maxSavedItems) {
+                        list.length = config.maxSavedItems;
+                    }
+                    
+                    localStorage.setItem(config.savedListKey, JSON.stringify(list));
+                    return newItem.id;
+                },
+                
+                loadFromList: (id) => {
+                    const list = storage.getSavedList();
+                    const item = list.find(i => i.id === id);
+                    
+                    if (!item) return false;
+                    
+                    state.selectedItems = new Map(item.selectedItems);
+                    state.sectionPresenters = item.sectionPresenters || {};
+                    storage.save();
+                    return true;
+                },
+                
+                deleteFromList: (id) => {
+                    const list = storage.getSavedList();
+                    const filtered = list.filter(i => i.id !== id);
+                    localStorage.setItem(config.savedListKey, JSON.stringify(filtered));
+                    return true;
+                }
+            };
+
+            // Application Core
+            const app = {
+                init: () => {
+                    // Load saved state
+                    storage.load();
+                    
+                    // Initialize theme
+                    app.applyTheme(config.theme);
+                    
+                    // Setup UI
+                    dom.createSectionTabs();
+                    dom.updateDateTime();
+                    dom.updateSelectionCount();
+                    
+                    // Show initial section
+                    app.showSection(state.currentSection);
+                    
+                    // Setup auto-save
+                    setInterval(() => {
+                        storage.save();
+                    }, config.autoSaveInterval);
+                    
+                    // Update time every minute
+                    setInterval(dom.updateDateTime, 60000);
+                    
+                    // Setup keyboard shortcuts
+                    app.setupKeyboardShortcuts();
+                    
+                    // Setup service worker for offline support
+                    app.registerServiceWorker();
+                },
+                
+                showSection: (sectionId) => {
+                    if (!sectionsData[sectionId]) return;
+                    
+                    state.currentSection = sectionId;
+                    dom.createSectionTabs();
+                    dom.renderSection(sectionId);
+                    storage.save();
+                },
+                
+                toggleSelection: (itemId) => {
+                    const [sectionId] = itemId.split('-');
+                    
+                    // Clear other selections in same section (single selection per section)
+                    state.selectedItems.forEach((value, key) => {
+                        if (key.startsWith(sectionId) && key !== itemId) {
+                            state.selectedItems.delete(key);
+                        }
+                    });
+                    
+                    // Toggle current selection
+                    if (state.selectedItems.has(itemId)) {
+                        state.selectedItems.delete(itemId);
+                    } else {
+                        state.selectedItems.set(itemId, true);
+                    }
+                    
+                    // Update UI
+                    dom.renderSection(state.currentSection);
+                    dom.createSectionTabs();
+                    dom.updateSelectionCount();
+                    storage.save();
+                },
+                
+                setPresenter: (sectionId, name) => {
+                    state.sectionPresenters[sectionId] = name;
+                    storage.save();
+                },
+                
+                clearAll: () => {
+                    if (confirm('सर्व निवडलेले घटक काढायचे आहेत का?')) {
+                        state.selectedItems.clear();
+                        state.sectionPresenters = {};
+                        dom.renderSection(state.currentSection);
+                        dom.createSectionTabs();
+                        dom.updateSelectionCount();
+                        storage.save();
+                        dom.showToast('सर्व निवडलेले घटक काढले', 'success');
+                    }
+                },
+                
+                createAutoParipath: () => {
+                    state.selectedItems.clear();
+                    
+                    const today = new Date() ;
+                    const dayOfMonth = today.getDate();
+                    
+                    Object.entries(sectionsData).forEach(([sectionId, section]) => {
+                        if (section.items.length === 0) return;
+                        
+                        let selectedIndex;
+                        
+                        if (sectionId === 'dinvishesh') {
+                            // Select today's date entry
+                            const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 86400000);
+                            selectedIndex = Math.min(dayOfYear , section.items.length );
+                        } else if (sectionId === 'rashtriya') {
+                            // Select table for today's date
+                            selectedIndex = Math.min(dayOfMonth , section.items.length );
+                        } else {
+                            // Random selection for others
+                            selectedIndex = Math.floor(Math.random() * section.items.length);
+                        }
+                        
+                        const itemId = `${sectionId}-${selectedIndex}`;
+                        state.selectedItems.set(itemId, true);
+                    });
+                    
+                    dom.renderSection(state.currentSection);
+                    dom.createSectionTabs();
+                    dom.updateSelectionCount();
+                    storage.save();
+                    
+                    dom.showToast('आजचा परिपाठ तयार झाला! 🎉', 'success');
+                    setTimeout(() => app.showPreview(), 500);
+                },
+                
+                showPreview: () => {
+                    if (state.selectedItems.size === 0) {
+                        dom.showToast('कृपया काही घटक निवडा', 'warning');
+                        return;
+                    }
+                    
+                    const mainContent = document.getElementById('main-content');
+                    const previewSection = document.getElementById('preview-section');
+                    const previewGrid = document.getElementById('preview-grid');
+                    const previewDate = document.getElementById('preview-date');
+                    
+                    // Set preview date
+                    previewDate.textContent = utils.formatDate();
+                    
+                    // Build preview content
+                    previewGrid.innerHTML = '';
+                    
+                    const orderedSections = Object.keys(sectionsData);
+                    orderedSections.forEach(sectionId => {
+                        state.selectedItems.forEach((value, itemId) => {
+                            if (!itemId.startsWith(sectionId)) return;
+                            
+                            const [, index] = itemId.split('-');
+                            const section = sectionsData[sectionId];
+                            const content = section.items[parseInt(index)];
+                            const presenter = state.sectionPresenters[sectionId];
+                            
+                            const previewItem = document.createElement('div');
+                            previewItem.className = 'preview-item';
+                            previewItem.innerHTML = `
+                                <div class="preview-category">${section.icon} ${section.title}</div>
+                                <div class="preview-content">${content}</div>
+                                ${presenter ? `<div class="preview-presenter">— ${presenter}</div>` : ''}
+                            `;
+                            
+                            previewGrid.appendChild(previewItem);
+                        });
+                    });
+                    
+                    // Show preview
+                    mainContent.style.display = 'none';
+                    previewSection.classList.add('active');
+                    state.isPreviewMode = true;
+                },
+                
+                hidePreview: () => {
+                    const mainContent = document.getElementById('main-content');
+                    const previewSection = document.getElementById('preview-section');
+                    
+                    mainContent.style.display = 'block';
+                    previewSection.classList.remove('active');
+                    state.isPreviewMode = false;
+                },
+                
+                startPresentation: () => {
+                    if (state.selectedItems.size === 0) return;
+                    
+                    // Prepare slides
+                    state.presentationSlides = [];
+                    const orderedSections = Object.keys(sectionsData);
+                    
+                    orderedSections.forEach(sectionId => {
+                        state.selectedItems.forEach((value, itemId) => {
+                            if (!itemId.startsWith(sectionId)) return;
+                            
+                            const [, index] = itemId.split('-');
+                            const section = sectionsData[sectionId];
+                            const content = section.items[parseInt(index)];
+                            const presenter = state.sectionPresenters[sectionId];
+                            
+                            state.presentationSlides.push({
+                                category: `${section.icon} ${section.title}`,
+                                content: content,
+                                presenter: presenter
+                            });
+                        });
+                    });
+                    
+                    if (state.presentationSlides.length === 0) return;
+                    
+                    // Start presentation
+                    state.currentSlideIndex = 0;
+                    state.isPresentationMode = true;
+                    
+                    const presentationMode = document.getElementById('presentation-mode');
+                    presentationMode.classList.add('active');
+                    
+                    app.updateSlide();
+                    
+                    // Add keyboard navigation
+                    document.addEventListener('keydown', app.handlePresentationKeys);
+                },
+                
+                exitPresentation: () => {
+                    const presentationMode = document.getElementById('presentation-mode');
+                    presentationMode.classList.remove('active');
+                    state.isPresentationMode = false;
+                    
+                    document.removeEventListener('keydown', app.handlePresentationKeys);
+                },
+                
+                handlePresentationKeys: (e) => {
+                    if (!state.isPresentationMode) return;
+                    
+                    switch(e.key) {
+                        case 'ArrowRight':
+                        case ' ':
+                            app.nextSlide();
+                            break;
+                        case 'ArrowLeft':
+                            app.previousSlide();
+                            break;
+                        case 'Escape':
+                            app.exitPresentation();
+                            break;
+                    }
+                },
+                
+                updateSlide: () => {
+                    const slide = state.presentationSlides[state.currentSlideIndex];
+                    if (!slide) return;
+                    
+                    document.getElementById('slide-category').textContent = slide.category;
+                    document.getElementById('slide-content').innerHTML = slide.content;
+                    document.getElementById('slide-presenter').textContent = slide.presenter ? `— ${slide.presenter}` : '';
+                    document.getElementById('slide-progress').textContent = 
+                        `${state.currentSlideIndex + 1} / ${state.presentationSlides.length}`;
+                    
+                    // Update button states
+                    document.getElementById('prev-slide').disabled = state.currentSlideIndex === 0;
+                    document.getElementById('next-slide').disabled = 
+                        state.currentSlideIndex === state.presentationSlides.length - 1;
+                },
+                
+                nextSlide: () => {
+                    if (state.currentSlideIndex < state.presentationSlides.length - 1) {
+                        state.currentSlideIndex++;
+                        app.updateSlide();
+                    }
+                },
+                
+                previousSlide: () => {
+                    if (state.currentSlideIndex > 0) {
+                        state.currentSlideIndex--;
+                        app.updateSlide();
+                    }
+                },
+                
+                saveToStorage: () => {
+                    const name = prompt('परिपाठचे नाव:', `परिपाठ - ${utils.formatDate()}`);
+                    if (!name) return;
+                    
+                    const id = storage.saveToList(name);
+                    dom.showToast('परिपाठ जतन झाला!', 'success');
+                    return id;
+                },
+                
+                showSaved: () => {
+                    const list = storage.getSavedList();
+                    
+                    if (list.length === 0) {
+                        dom.showToast('जतन केलेले परिपाठ उपलब्ध नाहीत', 'info');
+                        return;
+                    }
+                    
+                    // Create modal for saved items
+                    const modal = document.createElement('div');
+                    modal.className = 'modal-overlay';
+                    modal.style.cssText = `
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        bottom: 0;
+                        background: rgba(0, 0, 0, 0.5);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        z-index: 3000;
+                        padding: 20px;
+                    `;
+                    
+                    const content = document.createElement('div');
+                    content.style.cssText = `
+                        background: var(--bg-secondary);
+                        border-radius: var(--radius-xl);
+                        padding: var(--space-6);
+                        max-width: 600px;
+                        width: 100%;
+                        max-height: 80vh;
+                        overflow-y: auto;
+                        box-shadow: var(--shadow-xl);
+                    `;
+                    
+                    content.innerHTML = `
+                        <h3 style="margin-bottom: var(--space-4);">जतन केलेले परिपाठ</h3>
+                        <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+                            ${list.map(item => `
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-3); background: var(--bg-tertiary); border-radius: var(--radius-lg);">
+                                    <div>
+                                        <div style="font-weight: 600;">${item.name}</div>
+                                        <div style="font-size: var(--font-sm); color: var(--text-secondary);">
+                                            ${new Date(item.date).toLocaleString('mr-IN')}
+                                        </div>
+                                    </div>
+                                    <div style="display: flex; gap: var(--space-2);">
+                                        <button class="btn btn-primary" onclick="ParipathApp.loadSaved('${item.id}'); this.closest('.modal-overlay').remove();">
+                                            Load
+                                        </button>
+                                        <button class="btn btn-danger" onclick="ParipathApp.deleteSaved('${item.id}'); this.closest('.modal-overlay').remove(); ParipathApp.showSaved();">
+                                            Delete
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <button class="btn btn-secondary" style="margin-top: var(--space-4); width: 100%;" onclick="this.closest('.modal-overlay').remove();">
+                            बंद करा
+                        </button>
+                    `;
+                    
+                    modal.appendChild(content);
+                    document.body.appendChild(modal);
+                    
+                    // Close on outside click
+                    modal.addEventListener('click', (e) => {
+                        if (e.target === modal) {
+                            modal.remove();
+                        }
+                    });
+                },
+                
+                loadSaved: (id) => {
+                    if (storage.loadFromList(id)) {
+                        app.showSection(state.currentSection);
+                        dom.createSectionTabs();
+                        dom.updateSelectionCount();
+                        dom.showToast('परिपाठ लोड झाला!', 'success');
+                        setTimeout(() => app.showPreview(), 500);
+                    }
+                },
+                
+                deleteSaved: (id) => {
+                    if (confirm('हा परिपाठ हटवायचा आहे का?')) {
+                        storage.deleteFromList(id);
+                        dom.showToast('परिपाठ हटवला!', 'success');
+                    }
+                },
+                
+                shareContent: async () => {
+                    if (state.selectedItems.size === 0) {
+                        dom.showToast('शेअर करण्यासाठी काही निवडा', 'warning');
+                        return;
+                    }
+                    
+                    let shareText = `🏫 शालेय परिपाठ\n📅 ${utils.formatDate()}\n\n`;
+                    
+                    const orderedSections = Object.keys(sectionsData);
+                    orderedSections.forEach(sectionId => {
+                        state.selectedItems.forEach((value, itemId) => {
+                            if (!itemId.startsWith(sectionId)) return;
+                            
+                            const [, index] = itemId.split('-');
+                            const section = sectionsData[sectionId];
+                            const content = section.items[parseInt(index)];
+                            const presenter = state.sectionPresenters[sectionId];
+                            
+                            shareText += `${section.icon} ${section.title}`;
+                            if (presenter) shareText += ` — ${presenter}`;
+                            shareText += `\n${content}\n\n`;
+                        });
+                    });
+                    
+                    shareText += `\n— RTM School Paranda`;
+                    
+                    // Try Web Share API
+                    if (navigator.share) {
+                        try {
+                            await navigator.share({
+                                title: 'शालेय परिपाठ',
+                                text: shareText
+                            });
+                            dom.showToast('शेअर केले!', 'success');
+                        } catch (err) {
+                            if (err.name !== 'AbortError') {
+                                app.fallbackShare(shareText);
+                            }
+                        }
+                    } else {
+                        app.fallbackShare(shareText);
+                    }
+                },
+                
+                fallbackShare: async (text) => {
+                    const copied = await utils.copyToClipboard(text);
+                    if (copied) {
+                        dom.showToast('क्लिपबोर्डमध्ये कॉपी केले! आता कुठेही पेस्ट करू शकता.', 'success', 5000);
+                    } else {
+                        // Show text in modal for manual copy
+                        app.showTextModal(text);
+                    }
+                },
+                
+                showTextModal: (text) => {
+                    const modal = document.createElement('div');
+                    modal.className = 'modal-overlay';
+                    modal.style.cssText = `
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        bottom: 0;
+                        background: rgba(0, 0, 0, 0.5);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        z-index: 3000;
+                        padding: 20px;
+                    `;
+                    
+                    const content = document.createElement('div');
+                    content.style.cssText = `
+                        background: var(--bg-secondary);
+                        border-radius: var(--radius-xl);
+                        padding: var(--space-6);
+                        max-width: 600px;
+                        width: 100%;
+                        max-height: 80vh;
+                        overflow-y: auto;
+                        box-shadow: var(--shadow-xl);
+                    `;
+                    
+                    content.innerHTML = `
+                        <h3 style="margin-bottom: var(--space-4);">परिपाठ शेअर करा</h3>
+                        <textarea 
+                            readonly 
+                            style="width: 100%; height: 300px; padding: var(--space-3); border: 1px solid var(--border-color); border-radius: var(--radius-lg); font-family: inherit; font-size: var(--font-sm);"
+                        >${text}</textarea>
+                        <div style="display: flex; gap: var(--space-3); margin-top: var(--space-4);">
+                            <button class="btn btn-primary" style="flex: 1;" onclick="
+                                const textarea = this.parentElement.previousElementSibling;
+                                textarea.select();
+                                document.execCommand('copy');
+                                ParipathApp.showToast('कॉपी केले!', 'success');
+                            ">
+                                कॉपी करा
+                            </button>
+                            <button class="btn btn-secondary" style="flex: 1;" onclick="this.closest('.modal-overlay').remove();">
+                                बंद करा
+                            </button>
+                        </div>
+                    `;
+                    
+                    modal.appendChild(content);
+                    document.body.appendChild(modal);
+                    
+                    // Select text for easy copying
+                    const textarea = content.querySelector('textarea');
+                    textarea.select();
+                    
+                    // Close on outside click
+                    modal.addEventListener('click', (e) => {
+                        if (e.target === modal) {
+                            modal.remove();
+                        }
+                    });
+                },
+                
+                toggleTheme: () => {
+                    const currentTheme = document.documentElement.getAttribute('data-theme');
+                    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                    app.applyTheme(newTheme);
+                },
+                
+                applyTheme: (theme) => {
+                    document.documentElement.setAttribute('data-theme', theme);
+                    localStorage.setItem('app_theme', theme);
+                    config.theme = theme;
+                    
+                    // Update theme toggle icon
+                    const sunIcon = document.querySelector('.sun-icon');
+                    const moonIcon = document.querySelector('.moon-icon');
+                    
+                    if (theme === 'dark') {
+                        sunIcon.style.display = 'block';
+                        moonIcon.style.display = 'none';
+                    } else {
+                        sunIcon.style.display = 'none';
+                        moonIcon.style.display = 'block';
+                    }
+                },
+                
+                setupKeyboardShortcuts: () => {
+                    document.addEventListener('keydown', (e) => {
+                        // Ctrl/Cmd + S: Save
+                        if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                            e.preventDefault();
+                            if (state.isPreviewMode) {
+                                app.saveToStorage();
+                            }
+                        }
+                        
+                        // Ctrl/Cmd + P: Print
+                        if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+                            e.preventDefault();
+                            if (state.isPreviewMode) {
+                                window.print();
+                            }
+                        }
+                        
+                        // Escape: Exit preview/presentation
+                        if (e.key === 'Escape') {
+                            if (state.isPresentationMode) {
+                                app.exitPresentation();
+                            } else if (state.isPreviewMode) {
+                                app.hidePreview();
+                            }
+                        }
+                    });
+                },
+                
+                registerServiceWorker: async () => {
+                    if ('serviceWorker' in navigator) {
+                        try {
+                            // Note: You'll need to create a service worker file
+                            // await navigator.serviceWorker.register('/sw.js');
+                            console.log('Service Worker support detected');
+                        } catch (error) {
+                            console.log('Service Worker registration failed:', error);
+                        }
+                    }
+                },
+                
+                // Expose utility for toast
+                showToast: dom.showToast
+            };
+
+            // Public API
+            return {
+                init: app.init,
+                showSection: app.showSection,
+                toggleSelection: app.toggleSelection,
+                setPresenter: app.setPresenter,
+                clearAll: app.clearAll,
+                createAutoParipath: app.createAutoParipath,
+                showPreview: app.showPreview,
+                hidePreview: app.hidePreview,
+                startPresentation: app.startPresentation,
+                exitPresentation: app.exitPresentation,
+                nextSlide: app.nextSlide,
+                previousSlide: app.previousSlide,
+                saveToStorage: app.saveToStorage,
+                showSaved: app.showSaved,
+                loadSaved: app.loadSaved,
+                deleteSaved: app.deleteSaved,
+                shareContent: app.shareContent,
+                toggleTheme: app.toggleTheme,
+                showToast: app.showToast
+            };
+        })();
+
+        // Initialize application when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', ParipathApp.init);
+        } else {
+            ParipathApp.init();
+        }
+    </script>
+</body>
+</html>
